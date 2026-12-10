@@ -4,64 +4,63 @@ import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../supabase";
 
 export default function BuyerSignup() {
-
   const navigate = useNavigate();
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSignup = async (e: React.FormEvent) => {
-
+  const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setError("");
-    setMessage("");
+    setLoading(true);
 
-    const { data, error } = await supabase.auth.signUp({
+    try {
+      const { data, error: signupError } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            account_type: "buyer",
+          },
+        },
+      });
 
-      email: email,
-      password: password,
-
-      options: {
-        data: {
-          full_name: fullName,
-          account_type: "buyer"
+      if (signupError) {
+        if (signupError.message.toLowerCase().includes("already registered")) {
+          setError("This email is already registered. Please use another email or go to Login.");
+        } else {
+          setError(signupError.message);
         }
+        return;
       }
 
-    });
-
-    if (error) {
-      setError(error.message);
-      return;
+      if (data.session) {
+        navigate("/buy-products", { replace: true });
+      } else {
+        setError(
+          "Account created, but automatic login is not available. Please check Supabase email confirmation settings."
+        );
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    if (data.session) {
-      navigate("/about");
-    } else {
-      setMessage(
-        "Account created! Please check your email to confirm your account, then log in."
-      );
-    }
-
   };
 
   return (
     <div className="auth-page">
-
       <div className="auth-box">
-
         <h1>Buyer Signup</h1>
-
         <p>Create your SmartZone buyer account.</p>
 
         <form onSubmit={handleSignup}>
-
           <label>Full Name</label>
-
           <input
             type="text"
             placeholder="Enter your full name"
@@ -71,7 +70,6 @@ export default function BuyerSignup() {
           />
 
           <label>Email Address</label>
-
           <input
             type="email"
             placeholder="Enter your email"
@@ -81,32 +79,27 @@ export default function BuyerSignup() {
           />
 
           <label>Password</label>
-
           <input
             type="password"
             placeholder="Create a password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            minLength={6}
             required
           />
 
-          <button type="submit">
-            Create Account
-          </button>
+          {error && <p className="error-message">{error}</p>}
 
+          <button type="submit" disabled={loading}>
+            {loading ? "Creating Account..." : "Create Account"}
+          </button>
         </form>
 
-        {error && <p className="login-error">{error}</p>}
-
-        {message && <p>{message}</p>}
-
         <p>
-          Already have an account?{" "}
-          <Link to="/buyer-login">Login</Link>
+          Already have an account? <Link to="/buyer-login">Login</Link>
         </p>
-
       </div>
-
     </div>
   );
 }
+

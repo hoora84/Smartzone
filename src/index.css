@@ -663,3 +663,135 @@ nav a {
   color: green;
   font-size: 14px;
 }
+
+
+/* BUYER SHOPPING PAGE */
+
+.buyer-products-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.buyer-header {
+  background: #172033;
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.buyer-header h2 {
+  margin: 0;
+}
+
+.buyer-welcome {
+  text-align: center;
+  padding: 70px 20px;
+  background: #e8eef8;
+}
+
+.buyer-welcome h1 {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.buyer-welcome p {
+  font-size: 17px;
+  color: #555;
+}
+
+.products-section {
+  padding: 50px 8%;
+}
+
+.products-section h2 {
+  margin-bottom: 30px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.product-card {
+  background: white;
+  padding: 35px 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.product-card h3 {
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.product-card button {
+  background: #ff9800;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.product-card button:hover {
+  background: #e68900;
+}
+
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .buyer-welcome h1 {
+    font-size: 27px;
+  }
+}
+
+.logout-button {
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  margin-left: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.logout-button:hover {
+  background-color: #e68900;
+}
+
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px;
+}
+
+nav > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logout-button {
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-left: 15px;
+}
+
+.logout-button:hover {
+  background-color: #e68900;
+}

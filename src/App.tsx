@@ -19,12 +19,11 @@ import SellerLogin from "./pages/sellerLogin";
 import SellerSignup from "./pages/SellerSignup";
 
 import SellerDashboard from "./pages/SellerDashboard";
+import BuyerProducts from "./pages/BuyerProducts";
 
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
-
-
 
 
 function Navigation() {
@@ -33,11 +32,10 @@ function Navigation() {
   const navigate = useNavigate();
 
   const [user, setUser] = useState<User | null>(null);
-  const [showProfile, setShowProfile] = useState(false);
 
+  // Get current login session
   useEffect(() => {
 
-    // Get the current login session
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
     });
@@ -55,6 +53,8 @@ function Navigation() {
 
   }, []);
 
+
+  // Logout function
   const handleLogout = async () => {
 
     const { error } = await supabase.auth.signOut();
@@ -64,30 +64,36 @@ function Navigation() {
       return;
     }
 
-    setShowProfile(false);
-    navigate("/about");
+    setUser(null);
+    navigate("/about", { replace: true });
   };
 
+
+  // Hide navigation on seller dashboard
   if (location.pathname === "/seller-dashboard") {
     return null;
   }
 
+
+  // Seller pages
   const isSellerPage =
     location.pathname === "/seller" ||
     location.pathname === "/seller-login" ||
     location.pathname === "/seller-signup";
 
+
+  // Buyer pages
   const isBuyerPage =
     location.pathname === "/about" ||
     location.pathname === "/buyer-login" ||
-    location.pathname === "/buyer-signup";
+    location.pathname === "/buyer-signup" ||
+    location.pathname === "/buy-products";
 
-  const buyerName =
-    user?.user_metadata?.full_name ||
-    user?.email;
 
-  const profileLetter =
-    (buyerName?.charAt(0) || "B").toUpperCase();
+  // Check buyer account
+  const isBuyer =
+    user?.user_metadata?.account_type === "buyer";
+
 
   return (
     <nav>
@@ -104,12 +110,16 @@ function Navigation() {
 
         {" | "}
 
+
+        {/* BECOME A SELLER */}
         {!isSellerPage && (
           <Link to="/seller" className="seller-button">
             Become a Seller
           </Link>
         )}
 
+
+        {/* BUYER LOGIN AND SIGNUP */}
         {isBuyerPage && !user && (
           <>
             <Link to="/buyer-login" className="login-button">
@@ -122,33 +132,19 @@ function Navigation() {
           </>
         )}
 
-        {isBuyerPage && user && (
-          <div className="buyer-profile">
 
-            <button
-              className="buyer-profile-button"
-              onClick={() => setShowProfile(!showProfile)}
-            >
-              {profileLetter}
-            </button>
-
-            {showProfile && (
-              <div className="buyer-profile-dropdown">
-
-                <strong>{buyerName}</strong>
-
-                <p>{user.email}</p>
-
-                <button onClick={handleLogout}>
-                  Logout
-                </button>
-
-              </div>
-            )}
-
-          </div>
+        {/* BUYER LOGOUT BUTTON */}
+        {isBuyerPage && isBuyer && (
+          <button
+            className="logout-button"
+            onClick={handleLogout}
+          >
+            LOGOUT
+          </button>
         )}
 
+
+        {/* SELLER LOGIN AND SIGNUP */}
         {isSellerPage && (
           <>
             <Link to="/seller-login" className="login-button">
@@ -177,21 +173,44 @@ function App() {
 
       <Routes>
 
+        {/* HOME */}
         <Route path="/" element={<Home />} />
 
+        {/* ABOUT */}
         <Route path="/about" element={<About />} />
 
+        {/* SELLER */}
         <Route path="/seller" element={<Seller />} />
 
-        {/* BUYER PAGES */}
-        <Route path="/buyer-login" element={<BuyerLogin />} />
 
-        <Route path="/buyer-signup" element={<BuyerSignup />} />
+        {/* BUYER PAGES */}
+        <Route
+          path="/buyer-login"
+          element={<BuyerLogin />}
+        />
+
+        <Route
+          path="/buyer-signup"
+          element={<BuyerSignup />}
+        />
+
+        <Route
+          path="/buy-products"
+          element={<BuyerProducts />}
+        />
+
 
         {/* SELLER PAGES */}
-        <Route path="/seller-login" element={<SellerLogin />} />
+        <Route
+          path="/seller-login"
+          element={<SellerLogin />}
+        />
 
-        <Route path="/seller-signup" element={<SellerSignup />} />
+        <Route
+          path="/seller-signup"
+          element={<SellerSignup />}
+        />
+
 
         {/* SELLER DASHBOARD */}
         <Route
