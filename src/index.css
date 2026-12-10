@@ -1,0 +1,665 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+nav {
+  background: #172033;
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: bold;
+}
+
+
+/* #root > div {
+  padding: 60px 8%;
+} */
+
+/* h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+} */
+
+/* h2 {
+  margin-top: 25px;
+  margin-bottom: 15px;
+} */
+
+p {
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+
+.home-container {
+    width: 100%;
+    min-height: 100vh;
+    /* background-image: linear-gradient(rgba(9, 9, 9, 0.75),rgba(0,0,0,0.65)),url("./assets/mobile_phone.jpg"); */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-content {
+    text-align: center;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 40px;
+    border-radius: 15px;
+}
+
+.home-content h1 {
+    font-size: 10px;
+    margin-bottom: 15px;
+}
+
+.home-content h2 {
+    font-size: 30px;
+    margin-top: 25px;
+}
+
+.home-content p {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.about-content {
+    text-align:left;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 60px;
+
+    
+}
+
+.about-content h2 {
+    font-size: 30px;
+    margin-top: 25px;
+    
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+/* Become a Seller button */
+.seller-button {
+    background: #ff9800;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.seller-button:hover {
+    background: #e68900;
+}
+
+/* Become a Seller button */
+.seller-button {
+    background: #ff9800;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.seller-button:hover {
+    background: #e68900;
+}
+
+/* Login button */
+.login-button {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    background: white;
+    color: #172033;
+}
+
+/* Signup button */
+.signup-button {
+    background: #007bff;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.signup-button:hover {
+    background: #0056b3;
+}
+
+/* Seller Page */
+
+.seller-page {
+    width: 100%;
+   
+}
+
+/* First Section */
+
+.seller-hero {
+    width: 100%;
+    min-height: 50vh;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+.seller-content {
+    text-align: center;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 50px;
+    border-radius: 15px;
+
+     /* Overlapping effect */
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 50%);
+
+    width: 70%;
+    z-index: 2;
+}
+
+.seller-content h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.seller-content p {
+    font-size: 20px;
+}
+
+.seller-content button {
+    background: #ff9800;
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+
+/* Second and Third Sections */
+
+.seller-section {
+    min-height: 500px;
+    padding: 180px 8% 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+
+    background: #f5f1f1;
+
+    position: relative;
+}
+
+/* Image */
+
+.seller-image {
+    width: 50%;
+}
+
+.seller-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Text */
+
+.seller-text {
+    width: 50%;
+}
+
+.seller-text h1 {
+    font-size: 35px;
+    color: #172033;
+    margin-bottom: 20px;
+}
+
+.seller-text p {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* Reverse Layout */
+
+.seller-section.reverse {
+    flex-direction: row-reverse;
+    background: #f5f1f1;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+
+    .seller-section {
+        flex-direction: column;
+        padding: 40px 6%;
+    }
+
+    .seller-section.reverse {
+        flex-direction: column;
+    }
+
+    .seller-image,
+    .seller-text {
+        width: 100%;
+    }
+
+    .seller-image img {
+        height: 250px;
+    }
+
+    .seller-text h1 {
+        font-size: 28px;
+    }
+}
+
+
+
+
+/* Seller Login Page */
+
+.seller-login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f5f5;
+}
+
+.seller-login-box {
+  width: 90%;
+  max-width: 430px;
+  padding: 40px;
+  background: white;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.seller-login-box h1 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.seller-login-box h2 {
+  margin-bottom: 15px;
+}
+
+.seller-login-box p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.google-login-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.google-login-button:hover {
+  background: #444;
+}
+
+.back-button {
+  margin-top: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #555;
+}
+
+.login-error {
+  color: red !important;
+}
+
+/* Seller Dashboard */
+
+.seller-dashboard {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.dashboard-header {
+  height: 75px;
+  padding: 0 5%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-header h2 {
+  color: #222;
+}
+
+.profile-container {
+  position: relative;
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.profile-picture {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 260px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  overflow: hidden;
+}
+
+.profile-dropdown a,
+.profile-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  text-align: left;
+  text-decoration: none;
+  color: #333;
+  background: white;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown button:hover {
+  background: #f0f0f0;
+}
+
+.profile-dropdown button {
+  color: #d33;
+  border-top: 1px solid #eee;
+}
+
+.dashboard-content {
+  padding: 60px 5%;
+}
+
+
+/* Buyer and Seller Authentication Pages */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f7fb;
+  padding: 30px;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* .auth-box h1 {
+  text-align: center;
+  margin-bottom: 12px;
+  color: #172033;
+} */
+
+.auth-box > p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.auth-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-box label {
+  font-weight: bold;
+  color: #172033;
+}
+
+.auth-box input {
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.auth-box form button {
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 7px;
+  background: #172033;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.auth-box form button:hover {
+  background: #30415f;
+}
+
+.auth-box a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+
+/* Buyer Profile */
+
+.buyer-profile {
+  display: inline-block;
+  position: relative;
+  margin-left: 20px;
+}
+
+.buyer-profile-button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: #ff9800;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.buyer-profile-dropdown {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 250px;
+  padding: 18px;
+  background: white;
+  color: #172033;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+.buyer-profile-dropdown strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.buyer-profile-dropdown p {
+  font-size: 13px;
+  color: #666;
+  overflow-wrap: anywhere;
+}
+
+.buyer-profile-dropdown button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #172033;
+  color: white;
+  cursor: pointer;
+}
+
+/* Seller profile initial */
+.profile-initial {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ff9800;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Dashboard header */
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: #172033;
+  color: white;
+}
+
+/* Profile on left side */
+.profile-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.profile-picture {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 55px;
+  left: 0;
+  width: 230px;
+  background: white;
+  color: #172033;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+}
+
+.profile-dropdown p {
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.profile-dropdown button {
+  width: 100%;
+  padding: 10px;
+  background: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.error-message {
+  color: red;
+  font-size: 14px;
+}
+
+.success-message {
+  color: green;
+  font-size: 14px;
+}

@@ -1,0 +1,84 @@
+
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { supabase } from "../supabase";
+
+export default function BuyerLogin() {
+
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleLogin = async (e: React.FormEvent) => {
+
+    e.preventDefault();
+
+    setError("");
+
+    const { error } = await supabase.auth.signInWithPassword({
+
+      email: email,
+      password: password
+
+    });
+
+    if (error) {
+      setError(error.message);
+      return;
+    }
+
+    navigate("/about");
+
+  };
+
+  return (
+    <div className="auth-page">
+
+      <div className="auth-box">
+
+        <h1>Buyer Login</h1>
+
+        <p>Welcome back to SmartZone!</p>
+
+        <form onSubmit={handleLogin}>
+
+          <label>Email Address</label>
+
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+
+          <label>Password</label>
+
+          <input
+            type="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          <button type="submit">
+            Login
+          </button>
+
+        </form>
+
+        {error && <p className="login-error">{error}</p>}
+
+        <p>
+          Don't have an account?{" "}
+          <Link to="/buyer-signup">Sign Up</Link>
+        </p>
+
+      </div>
+
+    </div>
+  );
+}
