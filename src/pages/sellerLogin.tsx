@@ -1,64 +1,69 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../supabase";
-import { Link } from "react-router-dom";
 
 export default function SellerLogin() {
   const navigate = useNavigate();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const handleGoogleLogin = async () => {
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
     setError("");
 
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/seller-dashboard`,
-      },
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
     });
 
     if (error) {
       setError(error.message);
+      return;
     }
+
+    navigate("/seller-dashboard");
   };
 
   return (
-    <div className="seller-login-page">
-      <div className="seller-login-box">
+    <div className="auth-page">
+      <div className="auth-box">
 
-        <h1>Welcome to SmartZone!</h1>
+        <h1>Seller Login</h1>
 
-        <h2>Seller Login</h2>
+        <p>Welcome back to SmartZone!</p>
+
+        <form onSubmit={handleLogin}>
+
+          <label>Email Address</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+
+          <label>Password</label>
+          <input
+            type="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          <button type="submit">Login</button>
+
+        </form>
+
+        {error && <p className="login-error">{error}</p>}
 
         <p>
-          Sign in with your Google account to continue
-          to your seller dashboard.
+          Don't have a seller account?{" "}
+          <Link to="/seller-signup">Sign Up</Link>
         </p>
-
-        <button
-          className="google-login-button"
-          onClick={handleGoogleLogin}
-        >
-          Continue with Google
-        </button>
-
-        {error && (
-          <p className="login-error">{error}</p>
-        )}
-
-        <button
-          className="back-button"
-          onClick={() => navigate("/seller")}
-        >
-          Back to Seller Page
-        </button>
-
-        <p>
-  Don't have a seller account?{" "}
-  <Link to="/seller-signup">
-    Sign Up
-  </Link>
-</p>
 
       </div>
     </div>
