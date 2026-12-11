@@ -25,6 +25,8 @@ import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
 
+import SellerProducts from "./pages/SellerProducts";
+
 
 function Navigation() {
 
@@ -205,6 +207,8 @@ function App() {
           path="/seller-dashboard"
           element={<SellerDashboard />}
         />
+
+        <Route path="/seller-products" element={<SellerProducts />} />
 
       </Routes>
 

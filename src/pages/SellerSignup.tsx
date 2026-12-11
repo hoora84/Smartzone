@@ -11,7 +11,7 @@ function SellerSignup() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
+ 
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -19,11 +19,10 @@ function SellerSignup() {
     setError("");
     setLoading(true);
 
-    const { data, error } = await supabase.auth.signUp({
+    const { error } = await supabase.auth.signUp({
   email,
   password,
   options: {
-    emailRedirectTo: `${window.location.origin}/seller-dashboard`,
     data: {
       full_name: fullName,
       account_type: "seller",
@@ -38,13 +37,7 @@ function SellerSignup() {
       return;
     }
 
-    if (data.session) {
-      navigate("/seller-dashboard");
-    } else {
-      setMessage(
-        "Registration successful! Please confirm your email and click the verification link."
-      );
-    }
+    navigate("/seller-products");
   };
 
   return (
@@ -80,7 +73,7 @@ function SellerSignup() {
           />
 
           {error && (<p className="error-message">{error}</p>)}
-          {message && (<p className="success-message">{message}</p>)}
+          
 
           <button type="submit" disabled={loading}>
             {loading ? "Registering..." : "Register as a Seller"}
