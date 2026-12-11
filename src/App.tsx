@@ -33,19 +33,27 @@ function Navigation() {
 
   const [user, setUser] = useState<User | null>(null);
 
-  // Get current login session
+  // Check the logged-in user
   useEffect(() => {
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
     });
 
-    // Listen for login and logout changes
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
+  const currentUser = session?.user ?? null;
+
+  setUser(currentUser);
+
+  console.log("Logged-in user:", currentUser);
+  console.log("User metadata:", currentUser?.user_metadata);
+  console.log(
+    "Account type:",
+    currentUser?.user_metadata?.account_type
+  );
+});
 
     return () => {
       subscription.unsubscribe();
@@ -54,7 +62,7 @@ function Navigation() {
   }, []);
 
 
-  // Logout function
+  // LOGOUT FUNCTION
   const handleLogout = async () => {
 
     const { error } = await supabase.auth.signOut();
@@ -65,6 +73,8 @@ function Navigation() {
     }
 
     setUser(null);
+
+    // Redirect to About page after logout
     navigate("/about", { replace: true });
   };
 
@@ -82,17 +92,11 @@ function Navigation() {
     location.pathname === "/seller-signup";
 
 
-  // Buyer pages
-  const isBuyerPage =
-    location.pathname === "/about" ||
-    location.pathname === "/buyer-login" ||
-    location.pathname === "/buyer-signup" ||
-    location.pathname === "/buy-products";
+  // About page
+  const isAboutPage = location.pathname === "/about";
 
 
-  // Check buyer account
-  const isBuyer =
-    user?.user_metadata?.account_type === "buyer";
+  const isLoggedIn = !!user;
 
 
   return (
@@ -100,18 +104,14 @@ function Navigation() {
 
       <h2>SmartZone</h2>
 
-      <div>
+      <div className="nav-links">
 
         <Link to="/">Home</Link>
 
-        {" | "}
-
         <Link to="/about">About</Link>
 
-        {" | "}
 
-
-        {/* BECOME A SELLER */}
+        {/* BECOME A SELLER BUTTON */}
         {!isSellerPage && (
           <Link to="/seller" className="seller-button">
             Become a Seller
@@ -119,30 +119,18 @@ function Navigation() {
         )}
 
 
-        {/* BUYER LOGIN AND SIGNUP */}
-        {isBuyerPage && !user && (
-          <>
-            <Link to="/buyer-login" className="login-button">
-              LOGIN
-            </Link>
+        {isAboutPage && !isLoggedIn && (
+  <>
+    <Link to="/buyer-login" className="login-button">LOGIN</Link>
+    <Link to="/buyer-signup" className="signup-button">SIGNUP</Link>
+  </>
+)}
 
-            <Link to="/buyer-signup" className="signup-button">
-              SIGNUP
-            </Link>
-          </>
-        )}
-
-
-        {/* BUYER LOGOUT BUTTON */}
-        {isBuyerPage && isBuyer && (
-          <button
-            className="logout-button"
-            onClick={handleLogout}
-          >
-            LOGOUT
-          </button>
-        )}
-
+{isAboutPage && isLoggedIn && (
+  <button className="logout-button" onClick={handleLogout}>
+    LOGOUT
+  </button>
+)}
 
         {/* SELLER LOGIN AND SIGNUP */}
         {isSellerPage && (
@@ -173,13 +161,13 @@ function App() {
 
       <Routes>
 
-        {/* HOME */}
+        {/* HOME PAGE */}
         <Route path="/" element={<Home />} />
 
-        {/* ABOUT */}
+        {/* ABOUT PAGE */}
         <Route path="/about" element={<About />} />
 
-        {/* SELLER */}
+        {/* SELLER PAGE */}
         <Route path="/seller" element={<Seller />} />
 
 

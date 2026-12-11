@@ -752,46 +752,26 @@ nav a {
   }
 }
 
-.logout-button {
-  background-color: #ff9800;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  margin-left: 15px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-}
 
-.logout-button:hover {
-  background-color: #e68900;
-}
-
-
-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 15px 30px;
-}
-
-nav > div {
+/* Navigation links */
+.nav-links {
   display: flex;
   align-items: center;
   gap: 18px;
 }
 
+/* Logout button */
 .logout-button {
-  background-color: #ff9800;
+  background: #ff9800;
   color: white;
   border: none;
-  padding: 10px 20px;
-  border-radius: 6px;
-  cursor: pointer;
+  padding: 12px 20px;
+  border-radius: 8px;
   font-weight: bold;
-  margin-left: 15px;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
 .logout-button:hover {
-  background-color: #e68900;
+  background: #e68900;
 }
