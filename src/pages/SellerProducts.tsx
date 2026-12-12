@@ -1,7 +1,218 @@
+import { useEffect, useState } from "react";
+import { supabase } from "../supabase";
+
+type Phone = {
+  id: string;
+  brand: string;
+  model: string;
+  storage: string;
+  ram: string;
+  color: string;
+  condition: string;
+  price: number;
+  description: string;
+  image_url: string | null;
+};
+
 export default function SellerProducts() {
+  const [showForm, setShowForm] = useState(false);
+
+  const [brand, setBrand] = useState("");
+  const [model, setModel] = useState("");
+  const [storage, setStorage] = useState("");
+  const [ram, setRam] = useState("");
+  const [color, setColor] = useState("");
+  const [condition, setCondition] = useState("Used");
+  const [price, setPrice] = useState("");
+  const [description, setDescription] = useState("");
+  const [image, setImage] = useState<File | null>(null);
+
+  const [phones, setPhones] = useState<Phone[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+
+  const loadPhones = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
+    const { data } = await supabase
+      .from("phones")
+      .select("*")
+      .eq("seller_id", user.id)
+      .order("created_at", { ascending: false });
+
+    setPhones(data ?? []);
+  };
+
+  useEffect(() => {
+    loadPhones();
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setMessage("");
+    setLoading(true);
+
+    let imageUrl: string | null = null;
+
+    if (image) {
+      const path = `${Date.now()}-${image.name}`;
+      const { error: uploadError } = await supabase.storage
+        .from("phone-images")
+        .upload(path, image);
+
+      if (uploadError) {
+        setError(uploadError.message);
+        setLoading(false);
+        return;
+      }
+
+      imageUrl = supabase.storage
+        .from("phone-images")
+        .getPublicUrl(path).data.publicUrl;
+    }
+
+    const { error: insertError } = await supabase.from("phones").insert({
+      brand,
+      model,
+      storage,
+      ram,
+      color,
+      condition,
+      price: Number(price),
+      description,
+      image_url: imageUrl,
+    });
+
+    setLoading(false);
+
+    if (insertError) {
+      setError(insertError.message);
+      return;
+    }
+
+    setMessage("Phone posted successfully!");
+    setShowForm(false);
+    setBrand(""); setModel(""); setStorage(""); setRam("");
+    setColor(""); setCondition("Used"); setPrice("");
+    setDescription(""); setImage(null);
+    loadPhones();
+  };
+
+  const handleDelete = async (id: string) => {
+    await supabase.from("phones").delete().eq("id", id);
+    loadPhones();
+  };
+
   return (
-    <div className="seller-dashboard">
-      <h1>Seller Products</h1>
+    <div className="seller-products-page">
+
+
+      {showForm && (
+        <div className="modal-overlay" onClick={() => setShowForm(false)}>
+          <div
+            className="auth-box phone-form-box"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="modal-close"
+              onClick={() => setShowForm(false)}
+            >
+              ✕
+            </button>
+
+            <h1>Sell Your Phone</h1>
+
+            <form onSubmit={handleSubmit}>
+              <label>Brand</label>
+              <input placeholder="e.g. Oppo" value={brand}
+                onChange={(e) => setBrand(e.target.value)} required />
+
+              <label>Model</label>
+              <input placeholder="e.g. A5 2020" value={model}
+                onChange={(e) => setModel(e.target.value)} required />
+
+              <label>Storage</label>
+              <input placeholder="e.g. 64GB" value={storage}
+                onChange={(e) => setStorage(e.target.value)} />
+
+              <label>RAM</label>
+              <input placeholder="e.g. 4GB" value={ram}
+                onChange={(e) => setRam(e.target.value)} />
+
+              <label>Color</label>
+              <input placeholder="e.g. Mirror Black" value={color}
+                onChange={(e) => setColor(e.target.value)} />
+
+              <label>Condition</label>
+              <select value={condition}
+                onChange={(e) => setCondition(e.target.value)}>
+                <option>New</option>
+                <option>Like New</option>
+                <option>Used</option>
+                <option>Needs Repair</option>
+              </select>
+
+              <label>Price (Rs.)</label>
+              <input type="number" min="0" placeholder="e.g. 35000" value={price}
+                onChange={(e) => setPrice(e.target.value)} required />
+
+              <label>Description</label>
+              <textarea rows={4} placeholder="Battery health, scratches, accessories..."
+                value={description}
+                onChange={(e) => setDescription(e.target.value)} />
+
+              <label>Photo</label>
+              <input type="file" accept="image/*"
+                onChange={(e) => setImage(e.target.files?.[0] ?? null)} />
+
+              {error && <p className="error-message">{error}</p>}
+
+              <button type="submit" disabled={loading}>
+                {loading ? "Posting..." : "Post Phone"}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      <div className="products-section">
+  <div className="products-header">
+    <h2>My Posted Phones</h2>
+
+    <button
+      className="post-phone-button"
+      onClick={() => {
+        setMessage("");
+        setError("");
+        setShowForm(true);
+      }}
+    >
+      + Post a Phone
+    </button>
+  </div>
+
+  {message && <p className="success-message">{message}</p>}
+
+        <div className="products-grid">
+          {phones.map((p) => (
+            <div className="product-card" key={p.id}>
+              {p.image_url && (
+                <img src={p.image_url} alt={p.model} className="phone-image" />
+              )}
+              <h3>{p.brand} {p.model}</h3>
+              <p>{p.storage} {p.ram && `/ ${p.ram} RAM`} {p.color && `• ${p.color}`}</p>
+              <p>{p.condition}</p>
+              <p><strong>Rs. {p.price}</strong></p>
+              <button onClick={() => handleDelete(p.id)}>Delete</button>
+            </div>
+          ))}
+        </div>
+      </div>
+
     </div>
   );
 }

@@ -23,7 +23,7 @@ export default function SellerLogin() {
       return;
     }
 
-    navigate("/seller-dashboard");
+    navigate("/seller-products");
   };
 
   return (
