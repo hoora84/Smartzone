@@ -1,119 +1,66 @@
-
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { supabase } from "../supabase";
 
-export default function BuyerSignup() {
-  const navigate = useNavigate();
+type Phone = {
+  id: string;
+  brand: string;
+  model: string;
+  storage: string;
+  ram: string;
+  color: string;
+  condition: string;
+  price: number;
+  description: string;
+  image_url: string | null;
+};
 
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+export default function BuyerProducts() {
+  const [phones, setPhones] = useState<Phone[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
+  useEffect(() => {
+    const loadPhones = async () => {
+      const { data } = await supabase
+        .from("phones")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-    try {
-      const { data, error: signupError } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            full_name: fullName,
-            account_type: "buyer",
-          },
-        },
-      });
-
-      if (!signupError && data.session) {
-        navigate("/buyer-products");
-        return;
-      }
-
-      if (
-        signupError?.message.toLowerCase().includes("already registered")
-      ) {
-        const { data: loginData, error: loginError } =
-          await supabase.auth.signInWithPassword({
-            email,
-            password,
-          });
-
-        if (loginError) {
-          setError("This account already exists. Please check your password.");
-          return;
-        }
-
-        if (loginData.user?.user_metadata?.account_type !== "buyer") {
-          await supabase.auth.signOut();
-          setError("This email is not registered as a buyer account.");
-          return;
-        }
-
-        navigate("/buyer-products");
-        return;
-      }
-
-      if (signupError) {
-        setError(signupError.message);
-        return;
-      }
-
-      setError(
-        "Please check your email confirmation settings in Supabase."
-      );
-    } catch {
-      setError("Something went wrong. Please try again.");
-    } finally {
+      setPhones(data ?? []);
       setLoading(false);
-    }
-  };
+    };
+
+    loadPhones();
+  }, []);
 
   return (
-    <div className="auth-page">
-      <div className="auth-box">
-        <h1>Buyer Sign Up</h1>
+    <div className="buyer-products-page">
 
-        <form onSubmit={handleSignup}>
-          <input
-            type="text"
-            placeholder="Full Name"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            required
-          />
-
-          <input
-            type="email"
-            placeholder="Email Address"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-
-          {error && <p className="error-message">{error}</p>}
-
-          <button type="submit" disabled={loading}>
-            {loading ? "Please wait..." : "Create Account"}
-          </button>
-        </form>
-
-        <p>
-          Already have an account? <Link to="/buyer-login">Login</Link>
-        </p>
+      <div className="buyer-welcome">
+        <h1>Available Phones</h1>
+        <p>Browse phones posted by sellers</p>
       </div>
+
+      <div className="products-section">
+        {loading && <p>Loading...</p>}
+
+        {!loading && phones.length === 0 && <p>No phones posted yet.</p>}
+
+        <div className="products-grid">
+          {phones.map((p) => (
+            <div className="product-card" key={p.id}>
+              {p.image_url && (
+                <img src={p.image_url} alt={p.model} className="phone-image" />
+              )}
+              <h3>{p.brand} {p.model}</h3>
+              <p>{p.storage} {p.ram && `/ ${p.ram} RAM`} {p.color && `• ${p.color}`}</p>
+              <p>{p.condition}</p>
+              {p.description && <p>{p.description}</p>}
+              <p><strong>Rs. {p.price}</strong></p>
+            </div>
+          ))}
+        </div>
+      </div>
+
     </div>
   );
 }

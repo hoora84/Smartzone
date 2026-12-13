@@ -86,6 +86,36 @@ function Navigation() {
     return null;
   }
 
+  // Buyer products page: only the logout button
+if (location.pathname === "/buy-products") {
+  return (
+    <nav>
+      <h2>SmartZone</h2>
+
+      <div className="nav-links">
+        <button className="logout-button" onClick={handleLogout}>
+          LOGOUT
+        </button>
+      </div>
+    </nav>
+  );
+}
+
+// Buyer login page: only the "Go to Home" button
+if (location.pathname === "/buyer-login") {
+  return (
+    <nav>
+      <h2>SmartZone</h2>
+
+      <div className="nav-links">
+        <Link to="/" className="login-button">
+          Go to Home
+        </Link>
+      </div>
+    </nav>
+  );
+}
+
 
   // Seller pages
   const isSellerPage =
@@ -110,7 +140,9 @@ function Navigation() {
 
         <Link to="/">Home</Link>
 
-        <Link to="/about">About</Link>
+        {location.pathname !== "/seller-login" && (
+  <Link to="/about">About</Link>
+)}
 
 
         {/* BECOME A SELLER BUTTON */}

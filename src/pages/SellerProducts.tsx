@@ -58,7 +58,8 @@ export default function SellerProducts() {
     let imageUrl: string | null = null;
 
     if (image) {
-      const path = `${Date.now()}-${image.name}`;
+      const safeName = image.name.replace(/[^a-zA-Z0-9.]/g, "_");
+const path = `${Date.now()}-${safeName}`;
       const { error: uploadError } = await supabase.storage
         .from("phone-images")
         .upload(path, image);

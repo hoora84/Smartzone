@@ -29,7 +29,7 @@ export default function BuyerLogin() {
       return;
     }
 
-    navigate("/about");
+    navigate("/buy-products", { replace: true });
 
   };
 
