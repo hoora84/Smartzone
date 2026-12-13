@@ -1000,3 +1000,26 @@ nav a {
 .welcome-text .spacer {
   visibility: hidden;
 }
+
+.home-first {
+  position: relative;
+}
+
+.tagline {
+  position: absolute;
+  left: 8%;
+  bottom: 50px;
+  margin: 0;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  color: #172033;
+}
+
+@media (max-width: 768px) {
+  .tagline {
+    font-size: 22px;
+  }
+}

@@ -6,6 +6,12 @@ export default function Home() {
         <br />
         <span className="spacer">Welco</span>To SmartZone
       </h1>
+
+      <p className="tagline">
+        The ultimate
+        <br />
+        phone shopping is here
+      </p>
     </div>
   );
 }
