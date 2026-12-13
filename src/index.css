@@ -889,3 +889,7 @@ nav a {
   margin-left: 10px;
   background: #172033;
 }
+
+.about-section {
+  min-height: 100vh;
+}

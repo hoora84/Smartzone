@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   Routes,
@@ -9,7 +8,6 @@ import {
 } from "react-router-dom";
 
 import Home from "./pages/Home";
-import About from "./pages/About";
 import Seller from "./pages/Seller";
 
 import BuyerLogin from "./pages/BuyerLogin";
@@ -19,13 +17,12 @@ import SellerLogin from "./pages/sellerLogin";
 import SellerSignup from "./pages/SellerSignup";
 
 import SellerDashboard from "./pages/SellerDashboard";
+import SellerProducts from "./pages/SellerProducts";
 import BuyerProducts from "./pages/BuyerProducts";
 
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
-
-import SellerProducts from "./pages/SellerProducts";
 
 
 function Navigation() {
@@ -45,17 +42,8 @@ function Navigation() {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
-  const currentUser = session?.user ?? null;
-
-  setUser(currentUser);
-
-  console.log("Logged-in user:", currentUser);
-  console.log("User metadata:", currentUser?.user_metadata);
-  console.log(
-    "Account type:",
-    currentUser?.user_metadata?.account_type
-  );
-});
+      setUser(session?.user ?? null);
+    });
 
     return () => {
       subscription.unsubscribe();
@@ -76,8 +64,18 @@ function Navigation() {
 
     setUser(null);
 
-    // Redirect to About page after logout
-    navigate("/about", { replace: true });
+    // Redirect to Home page after logout
+    navigate("/", { replace: true });
+  };
+
+
+  // ABOUT BUTTON: go to Home and scroll to the About section
+  const goToAbout = () => {
+    if (location.pathname !== "/") navigate("/");
+
+    setTimeout(() => {
+      document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
   };
 
 
@@ -86,50 +84,53 @@ function Navigation() {
     return null;
   }
 
+
   // Buyer products page: only the logout button
-if (location.pathname === "/buy-products") {
-  return (
-    <nav>
-      <h2>SmartZone</h2>
+  if (location.pathname === "/buy-products") {
+    return (
+      <nav>
+        <h2>SmartZone</h2>
 
-      <div className="nav-links">
-        <button className="logout-button" onClick={handleLogout}>
-          LOGOUT
-        </button>
-      </div>
-    </nav>
-  );
-}
+        <div className="nav-links">
+          <button className="logout-button" onClick={handleLogout}>
+            LOGOUT
+          </button>
+        </div>
+      </nav>
+    );
+  }
 
-// Seller products page: only the logout button
-if (location.pathname === "/seller-products") {
-  return (
-    <nav>
-      <h2>SmartZone</h2>
 
-      <div className="nav-links">
-        <button className="logout-button" onClick={handleLogout}>
-          LOGOUT
-        </button>
-      </div>
-    </nav>
-  );
-}
+  // Seller products page: only the logout button
+  if (location.pathname === "/seller-products") {
+    return (
+      <nav>
+        <h2>SmartZone</h2>
 
-// Buyer login page: only the "Go to Home" button
-if (location.pathname === "/buyer-login") {
-  return (
-    <nav>
-      <h2>SmartZone</h2>
+        <div className="nav-links">
+          <button className="logout-button" onClick={handleLogout}>
+            LOGOUT
+          </button>
+        </div>
+      </nav>
+    );
+  }
 
-      <div className="nav-links">
-        <Link to="/" className="login-button">
-          Go to Home
-        </Link>
-      </div>
-    </nav>
-  );
-}
+
+  // Buyer login page: only the "Go to Home" button
+  if (location.pathname === "/buyer-login") {
+    return (
+      <nav>
+        <h2>SmartZone</h2>
+
+        <div className="nav-links">
+          <Link to="/" className="login-button">
+            Go to Home
+          </Link>
+        </div>
+      </nav>
+    );
+  }
 
 
   // Seller pages
@@ -139,10 +140,11 @@ if (location.pathname === "/buyer-login") {
     location.pathname === "/seller-signup";
 
 
-  // About page
-  const isAboutPage = location.pathname === "/about";
+  // Home page (login / signup / logout buttons show here)
+  const isAboutPage = location.pathname === "/";
 
 
+  // Any logged-in user
   const isLoggedIn = !!user;
 
 
@@ -155,9 +157,17 @@ if (location.pathname === "/buyer-login") {
 
         <Link to="/">Home</Link>
 
-        {location.pathname !== "/seller-login" && (
-  <Link to="/about">About</Link>
-)}
+        {!isSellerPage && (
+          <a
+            href="/#about"
+            onClick={(e) => {
+              e.preventDefault();
+              goToAbout();
+            }}
+          >
+            About
+          </a>
+        )}
 
 
         {/* BECOME A SELLER BUTTON */}
@@ -168,18 +178,30 @@ if (location.pathname === "/buyer-login") {
         )}
 
 
+        {/* BUYER LOGIN AND SIGNUP */}
         {isAboutPage && !isLoggedIn && (
-  <>
-    <Link to="/buyer-login" className="login-button">LOGIN</Link>
-    <Link to="/buyer-signup" className="signup-button">SIGNUP</Link>
-  </>
-)}
+          <>
+            <Link to="/buyer-login" className="login-button">
+              LOGIN
+            </Link>
 
-{isAboutPage && isLoggedIn && (
-  <button className="logout-button" onClick={handleLogout}>
-    LOGOUT
-  </button>
-)}
+            <Link to="/buyer-signup" className="signup-button">
+              SIGNUP
+            </Link>
+          </>
+        )}
+
+
+        {/* LOGOUT */}
+        {isAboutPage && isLoggedIn && (
+          <button
+            className="logout-button"
+            onClick={handleLogout}
+          >
+            LOGOUT
+          </button>
+        )}
+
 
         {/* SELLER LOGIN AND SIGNUP */}
         {isSellerPage && (
@@ -210,52 +232,31 @@ function App() {
 
       <Routes>
 
-        {/* HOME PAGE */}
+        {/* HOME PAGE (includes the About section) */}
         <Route path="/" element={<Home />} />
-
-        {/* ABOUT PAGE */}
-        <Route path="/about" element={<About />} />
 
         {/* SELLER PAGE */}
         <Route path="/seller" element={<Seller />} />
 
 
         {/* BUYER PAGES */}
-        <Route
-          path="/buyer-login"
-          element={<BuyerLogin />}
-        />
+        <Route path="/buyer-login" element={<BuyerLogin />} />
 
-        <Route
-          path="/buyer-signup"
-          element={<BuyerSignup />}
-        />
+        <Route path="/buyer-signup" element={<BuyerSignup />} />
 
-        <Route
-          path="/buy-products"
-          element={<BuyerProducts />}
-        />
+        <Route path="/buy-products" element={<BuyerProducts />} />
 
 
         {/* SELLER PAGES */}
-        <Route
-          path="/seller-login"
-          element={<SellerLogin />}
-        />
+        <Route path="/seller-login" element={<SellerLogin />} />
 
-        <Route
-          path="/seller-signup"
-          element={<SellerSignup />}
-        />
+        <Route path="/seller-signup" element={<SellerSignup />} />
+
+        <Route path="/seller-products" element={<SellerProducts />} />
 
 
         {/* SELLER DASHBOARD */}
-        <Route
-          path="/seller-dashboard"
-          element={<SellerDashboard />}
-        />
-
-        <Route path="/seller-products" element={<SellerProducts />} />
+        <Route path="/seller-dashboard" element={<SellerDashboard />} />
 
       </Routes>
 
