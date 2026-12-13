@@ -12,6 +12,12 @@ export default function Home() {
         <br />
         phone shopping is here
       </p>
+
+      <p className="bye-text">
+  Bye Bye! see you later
+  <br />
+  with new updated versions
+</p>
     </div>
   );
 }
