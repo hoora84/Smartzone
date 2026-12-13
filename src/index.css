@@ -1042,3 +1042,32 @@ nav a {
     font-size: 16px;
   }
 }
+
+.second-section {
+  min-height: 100vh;
+  background: white;
+  padding: 80px 8% 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.benefits-text {
+  margin: 0;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  color: #172033;
+}
+
+.benefits-light {
+  color: #a9b3c6;
+}
+
+@media (max-width: 768px) {
+  .benefits-text {
+    font-size: 34px;
+  }
+}

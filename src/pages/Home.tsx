@@ -1,5 +1,6 @@
 export default function Home() {
   return (
+    <>
     <div className="home-container home-first">
       <h1 className="welcome-text">
         Welcome
@@ -13,11 +14,22 @@ export default function Home() {
         phone shopping is here
       </p>
 
-      <p className="bye-text">
+       <p className="bye-text">
   Bye Bye! see you later
   <br />
   with new updated versions
 </p>
+
     </div>
+
+     {/* SECOND SECTION */}
+    <div className="second-section">
+      <h2 className="benefits-text">
+        One simple shopping.
+        <br />
+        Many <span className="benefits-light">wowser benefits.</span>
+      </h2>
+    </div>
+  </>
   );
 }
