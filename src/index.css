@@ -949,3 +949,13 @@ nav a {
   color: black;
   text-decoration: underline;
 }
+
+.nav-floating .nav-center .signup-button {
+  background: black;
+  color: white;
+}
+
+.nav-floating .nav-center .signup-button:hover {
+  background: #333;
+  color: white;
+}
