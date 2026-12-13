@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Montserrat:wght@700;800&display=swap");
 
 * {
   margin: 0;
@@ -979,4 +979,24 @@ nav a {
   font-size: 28px;
   font-weight: 800;
   letter-spacing: 1px;
+}
+
+.welcome-text {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 90px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: left;
+  color: #172033;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+  .welcome-text {
+    font-size: 48px;
+  }
+}
+
+.welcome-text .spacer {
+  visibility: hidden;
 }
