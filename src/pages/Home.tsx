@@ -29,6 +29,14 @@ export default function Home() {
         <br />
         Many <span className="benefits-light">wowser benefits.</span>
       </h2>
+
+      <p className="benefits-subtext">
+  Discover the latest technology at affordable prices.
+  <br />
+  Powerful performance and long-lasting battery life.
+  <br />
+  Shop now and stay with smart technology!
+</p>
     </div>
   </>
   );
