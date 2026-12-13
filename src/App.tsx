@@ -155,7 +155,7 @@ function Navigation() {
 
       <div className="nav-links">
 
-        <Link to="/">Home</Link>
+        <Link to="/">{isSellerPage ? "Go to Home" : "Home"}</Link>
 
         {!isSellerPage && (
           <a

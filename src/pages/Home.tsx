@@ -1,4 +1,4 @@
-import phoneImage from "../assets/mobile_phone.jpg";
+// import phoneImage from "../assets/mobile_phone.jpg";
 import aboutImage from "../assets/images.jpg";
 
 export default function Home() {
@@ -6,7 +6,7 @@ export default function Home() {
     <>
       <div
         className="home-container"
-        style={{ backgroundImage: `url(${phoneImage})` }}
+        // style={{ backgroundImage: `url(${phoneImage})` }}
       >
         <div className="home-content">
           <h1>Welcome to SmartZone</h1>
