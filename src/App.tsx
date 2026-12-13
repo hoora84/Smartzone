@@ -147,6 +147,49 @@ function Navigation() {
   // Any logged-in user
   const isLoggedIn = !!user;
 
+  // Home page: floating navigation
+if (isAboutPage) {
+  return (
+    <nav className="nav-floating">
+      <h2>SmartZone</h2>
+
+      <div className="nav-center">
+        <Link to="/">Home</Link>
+
+        <a
+          href="/#about"
+          onClick={(e) => {
+            e.preventDefault();
+            goToAbout();
+          }}
+        >
+          About
+        </a>
+
+        {!isLoggedIn ? (
+          <>
+            <Link to="/buyer-login" className="login-button">
+              LOGIN
+            </Link>
+
+            <Link to="/buyer-signup" className="signup-button">
+              SIGNUP
+            </Link>
+          </>
+        ) : (
+          <button className="logout-button" onClick={handleLogout}>
+            LOGOUT
+          </button>
+        )}
+      </div>
+
+      <Link to="/seller" className="seller-button">
+        Become a Seller
+      </Link>
+    </nav>
+  );
+}
+
 
   return (
     <nav>
