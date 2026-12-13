@@ -101,6 +101,21 @@ if (location.pathname === "/buy-products") {
   );
 }
 
+// Seller products page: only the logout button
+if (location.pathname === "/seller-products") {
+  return (
+    <nav>
+      <h2>SmartZone</h2>
+
+      <div className="nav-links">
+        <button className="logout-button" onClick={handleLogout}>
+          LOGOUT
+        </button>
+      </div>
+    </nav>
+  );
+}
+
 // Buyer login page: only the "Go to Home" button
 if (location.pathname === "/buyer-login") {
   return (

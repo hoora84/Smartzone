@@ -884,3 +884,8 @@ nav a {
 .products-section .success-message {
   margin-bottom: 20px;
 }
+
+.product-card button + button {
+  margin-left: 10px;
+  background: #172033;
+}

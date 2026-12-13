@@ -1,10 +1,8 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../supabase";
 
 export default function BuyerLogin() {
-
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
@@ -12,16 +10,12 @@ export default function BuyerLogin() {
   const [error, setError] = useState("");
 
   const handleLogin = async (e: React.FormEvent) => {
-
     e.preventDefault();
-
     setError("");
 
-    const { error } = await supabase.auth.signInWithPassword({
-
-      email: email,
-      password: password
-
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
     });
 
     if (error) {
@@ -29,13 +23,17 @@ export default function BuyerLogin() {
       return;
     }
 
-    navigate("/buy-products", { replace: true });
+    if (data.user?.user_metadata?.account_type !== "buyer") {
+      await supabase.auth.signOut();
+      setError("This is not a buyer account. Please sign up as a buyer.");
+      return;
+    }
 
+    navigate("/buy-products", { replace: true });
   };
 
   return (
     <div className="auth-page">
-
       <div className="auth-box">
 
         <h1>Buyer Login</h1>
@@ -45,7 +43,6 @@ export default function BuyerLogin() {
         <form onSubmit={handleLogin}>
 
           <label>Email Address</label>
-
           <input
             type="email"
             placeholder="Enter your email"
@@ -55,7 +52,6 @@ export default function BuyerLogin() {
           />
 
           <label>Password</label>
-
           <input
             type="password"
             placeholder="Enter your password"
@@ -64,9 +60,7 @@ export default function BuyerLogin() {
             required
           />
 
-          <button type="submit">
-            Login
-          </button>
+          <button type="submit">Login</button>
 
         </form>
 
@@ -78,7 +72,6 @@ export default function BuyerLogin() {
         </p>
 
       </div>
-
     </div>
   );
 }

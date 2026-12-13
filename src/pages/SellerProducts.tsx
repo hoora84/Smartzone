@@ -16,6 +16,8 @@ type Phone = {
 
 export default function SellerProducts() {
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [currentImage, setCurrentImage] = useState<string | null>(null);
 
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
@@ -49,17 +51,44 @@ export default function SellerProducts() {
     loadPhones();
   }, []);
 
+  const resetForm = () => {
+    setShowForm(false);
+    setEditingId(null);
+    setCurrentImage(null);
+    setBrand(""); setModel(""); setStorage(""); setRam("");
+    setColor(""); setCondition("Used"); setPrice("");
+    setDescription(""); setImage(null);
+  };
+
+  const handleEdit = (p: Phone) => {
+    setEditingId(p.id);
+    setBrand(p.brand);
+    setModel(p.model);
+    setStorage(p.storage ?? "");
+    setRam(p.ram ?? "");
+    setColor(p.color ?? "");
+    setCondition(p.condition);
+    setPrice(String(p.price));
+    setDescription(p.description ?? "");
+    setCurrentImage(p.image_url);
+    setImage(null);
+    setMessage("");
+    setError("");
+    setShowForm(true);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setMessage("");
     setLoading(true);
 
-    let imageUrl: string | null = null;
+    let imageUrl: string | null = currentImage;
 
     if (image) {
       const safeName = image.name.replace(/[^a-zA-Z0-9.]/g, "_");
-const path = `${Date.now()}-${safeName}`;
+      const path = `${Date.now()}-${safeName}`;
+
       const { error: uploadError } = await supabase.storage
         .from("phone-images")
         .upload(path, image);
@@ -75,7 +104,7 @@ const path = `${Date.now()}-${safeName}`;
         .getPublicUrl(path).data.publicUrl;
     }
 
-    const { error: insertError } = await supabase.from("phones").insert({
+    const phoneData = {
       brand,
       model,
       storage,
@@ -85,20 +114,23 @@ const path = `${Date.now()}-${safeName}`;
       price: Number(price),
       description,
       image_url: imageUrl,
-    });
+    };
+
+    const { error: saveError } = editingId
+      ? await supabase.from("phones").update(phoneData).eq("id", editingId)
+      : await supabase.from("phones").insert(phoneData);
 
     setLoading(false);
 
-    if (insertError) {
-      setError(insertError.message);
+    if (saveError) {
+      setError(saveError.message);
       return;
     }
 
-    setMessage("Phone posted successfully!");
-    setShowForm(false);
-    setBrand(""); setModel(""); setStorage(""); setRam("");
-    setColor(""); setCondition("Used"); setPrice("");
-    setDescription(""); setImage(null);
+    setMessage(
+      editingId ? "Phone updated successfully!" : "Phone posted successfully!"
+    );
+    resetForm();
     loadPhones();
   };
 
@@ -110,9 +142,8 @@ const path = `${Date.now()}-${safeName}`;
   return (
     <div className="seller-products-page">
 
-
       {showForm && (
-        <div className="modal-overlay" onClick={() => setShowForm(false)}>
+        <div className="modal-overlay" onClick={resetForm}>
           <div
             className="auth-box phone-form-box"
             onClick={(e) => e.stopPropagation()}
@@ -120,12 +151,12 @@ const path = `${Date.now()}-${safeName}`;
             <button
               type="button"
               className="modal-close"
-              onClick={() => setShowForm(false)}
+              onClick={resetForm}
             >
               ✕
             </button>
 
-            <h1>Sell Your Phone</h1>
+            <h1>{editingId ? "Edit Phone" : "Sell Your Phone"}</h1>
 
             <form onSubmit={handleSubmit}>
               <label>Brand</label>
@@ -166,14 +197,18 @@ const path = `${Date.now()}-${safeName}`;
                 value={description}
                 onChange={(e) => setDescription(e.target.value)} />
 
-              <label>Photo</label>
+              <label>{editingId ? "Change Photo (optional)" : "Photo"}</label>
               <input type="file" accept="image/*"
                 onChange={(e) => setImage(e.target.files?.[0] ?? null)} />
+
+              {currentImage && !image && (
+                <img src={currentImage} alt="Current" className="phone-image" />
+              )}
 
               {error && <p className="error-message">{error}</p>}
 
               <button type="submit" disabled={loading}>
-                {loading ? "Posting..." : "Post Phone"}
+                {loading ? "Saving..." : editingId ? "Update Phone" : "Post Phone"}
               </button>
             </form>
           </div>
@@ -181,22 +216,23 @@ const path = `${Date.now()}-${safeName}`;
       )}
 
       <div className="products-section">
-  <div className="products-header">
-    <h2>My Posted Phones</h2>
+        <div className="products-header">
+          <h2>My Posted Phones</h2>
 
-    <button
-      className="post-phone-button"
-      onClick={() => {
-        setMessage("");
-        setError("");
-        setShowForm(true);
-      }}
-    >
-      + Post a Phone
-    </button>
-  </div>
+          <button
+            className="post-phone-button"
+            onClick={() => {
+              resetForm();
+              setMessage("");
+              setError("");
+              setShowForm(true);
+            }}
+          >
+            + Post a Phone
+          </button>
+        </div>
 
-  {message && <p className="success-message">{message}</p>}
+        {message && <p className="success-message">{message}</p>}
 
         <div className="products-grid">
           {phones.map((p) => (
@@ -208,6 +244,7 @@ const path = `${Date.now()}-${safeName}`;
               <p>{p.storage} {p.ram && `/ ${p.ram} RAM`} {p.color && `• ${p.color}`}</p>
               <p>{p.condition}</p>
               <p><strong>Rs. {p.price}</strong></p>
+              <button onClick={() => handleEdit(p)}>Edit</button>
               <button onClick={() => handleDelete(p.id)}>Delete</button>
             </div>
           ))}

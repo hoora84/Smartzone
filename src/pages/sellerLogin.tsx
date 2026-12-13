@@ -13,13 +13,19 @@ export default function SellerLogin() {
     e.preventDefault();
     setError("");
 
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
 
     if (error) {
       setError(error.message);
+      return;
+    }
+
+    if (data.user?.user_metadata?.account_type !== "seller") {
+      await supabase.auth.signOut();
+      setError("This is not a seller account. Please sign up as a seller.");
       return;
     }
 
