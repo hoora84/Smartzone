@@ -25,6 +25,7 @@ import type { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
 
 import MyOrders from "./pages/MyOrders";
+import SellerOrders from "./pages/SellerOrders";
 
 
 function Navigation() {
@@ -212,13 +213,39 @@ if (location.pathname === "/seller-products") {
 
       <div className="nav-center"></div>
 
-      <button className="logout-button seller-logout" onClick={handleLogout}>
-        LOGOUT
-      </button>
+      <div className="nav-right">
+  <Link to="/seller-orders" className="seller-button">
+    My Orders
+  </Link>
+
+  <button className="logout-button seller-logout" onClick={handleLogout}>
+    LOGOUT
+  </button>
+</div>
     </nav>
   );
 }
 
+// Seller orders page: floating navigation
+if (location.pathname === "/seller-orders") {
+  return (
+    <nav className="nav-floating">
+      <h2>SmartZone</h2>
+
+      <div className="nav-center"></div>
+
+      <div className="nav-right">
+        <Link to="/seller-products" className="seller-button">
+          Back to Phones
+        </Link>
+
+        <button className="logout-button seller-logout" onClick={handleLogout}>
+          LOGOUT
+        </button>
+      </div>
+    </nav>
+  );
+}
 
   // Buyer login page: only the "Go to Home" button
   if (location.pathname === "/buyer-login") {
@@ -405,6 +432,8 @@ function App() {
         <Route path="/seller-dashboard" element={<SellerDashboard />} />
 
         <Route path="/my-orders" element={<MyOrders />} />
+
+        <Route path="/seller-orders" element={<SellerOrders />} />
 
       </Routes>
 
