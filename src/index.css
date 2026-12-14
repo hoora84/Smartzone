@@ -1352,3 +1352,18 @@ justify-content: flex-start;
     align-items: center;
   }
 }
+
+.nav-floating .seller-logout {
+  justify-self: end;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nav-floating .seller-logout:hover {
+  background: #333;
+}

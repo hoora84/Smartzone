@@ -115,21 +115,51 @@ if (location.pathname === "/buyer-signup") {
   );
 }
 
+// Seller login page: floating navigation
+if (location.pathname === "/seller-login") {
+  return (
+    <nav className="nav-floating">
+      <h2>SmartZone</h2>
 
-  // Seller products page: only the logout button
-  if (location.pathname === "/seller-products") {
-    return (
-      <nav>
-        <h2>SmartZone</h2>
+      <div className="nav-center"></div>
 
-        <div className="nav-links">
-          <button className="logout-button" onClick={handleLogout}>
-            LOGOUT
-          </button>
-        </div>
-      </nav>
-    );
-  }
+      <Link to="/" className="seller-button">
+        Go to Home
+      </Link>
+    </nav>
+  );
+}
+
+// Seller signup page: floating navigation
+if (location.pathname === "/seller-signup") {
+  return (
+    <nav className="nav-floating">
+      <h2>SmartZone</h2>
+
+      <div className="nav-center"></div>
+
+      <Link to="/" className="seller-button">
+        Go to Home
+      </Link>
+    </nav>
+  );
+}
+
+
+// Seller products page: floating navigation
+if (location.pathname === "/seller-products") {
+  return (
+    <nav className="nav-floating">
+      <h2>SmartZone</h2>
+
+      <div className="nav-center"></div>
+
+      <button className="logout-button seller-logout" onClick={handleLogout}>
+        LOGOUT
+      </button>
+    </nav>
+  );
+}
 
 
   // Buyer login page: only the "Go to Home" button
@@ -170,7 +200,7 @@ if (location.pathname === "/buyer-signup") {
         <h2>SmartZone</h2>
 
         <div className="nav-center">
-          <Link to="/">Home</Link>
+          
 
           <a
             href="/#about"
