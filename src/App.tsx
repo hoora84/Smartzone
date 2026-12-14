@@ -191,6 +191,29 @@ function Navigation() {
     );
   }
 
+  // Become a Seller page: floating navigation
+if (location.pathname === "/seller") {
+  return (
+    <nav className="nav-floating">
+      <h2>SmartZone</h2>
+
+      <div className="nav-center">
+        <Link to="/seller-login" className="login-button">
+          SELLER LOGIN
+        </Link>
+
+        <Link to="/seller-signup" className="signup-button">
+          SELLER SIGNUP
+        </Link>
+      </div>
+
+      <Link to="/" className="seller-button">
+        Go to Home
+      </Link>
+    </nav>
+  );
+}
+
 
   // All other pages
   return (
