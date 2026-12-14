@@ -1199,3 +1199,12 @@ justify-content: flex-start;
   color: #8d99b0;
   white-space: nowrap;
 }
+
+.seller-content button {
+  background: black;
+  color: white;
+}
+
+.seller-content button:hover {
+  background: #333;
+}

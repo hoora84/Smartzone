@@ -85,20 +85,35 @@ function Navigation() {
   }
 
 
-  // Buyer products page: only the logout button
-  if (location.pathname === "/buy-products") {
-    return (
-      <nav>
-        <h2>SmartZone</h2>
+  // Buyer login page: floating navigation
+if (location.pathname === "/buyer-login") {
+  return (
+    <nav className="nav-floating">
+      <h2>SmartZone</h2>
 
-        <div className="nav-links">
-          <button className="logout-button" onClick={handleLogout}>
-            LOGOUT
-          </button>
-        </div>
-      </nav>
-    );
-  }
+      <div className="nav-center"></div>
+
+      <Link to="/" className="seller-button">
+        Go to Home
+      </Link>
+    </nav>
+  );
+}
+
+// Buyer signup page: floating navigation
+if (location.pathname === "/buyer-signup") {
+  return (
+    <nav className="nav-floating">
+      <h2>SmartZone</h2>
+
+      <div className="nav-center"></div>
+
+      <Link to="/" className="seller-button">
+        Go to Home
+      </Link>
+    </nav>
+  );
+}
 
 
   // Seller products page: only the logout button
