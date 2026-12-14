@@ -37,6 +37,27 @@ export default function Home() {
   <br />
   Shop now and stay with smart technology!
 </p>
+
+<div className="rect-area">
+
+  <div className="mirror-box tall">
+    <h2 className="box-top-text">Get Up to</h2>
+    <h3>Latest Smartphones</h3>
+    <p>
+      Explore the newest phones from top brands
+      with the latest features and designs.
+    </p>
+  </div>
+
+  <div className="mirror-box wide">
+    <h3>Sell Your Phone Easily</h3>
+    <p>
+      Post your phone in minutes, set your own price
+      and reach buyers all over the country.
+    </p>
+  </div>
+
+</div>
     </div>
   </>
   );

@@ -1082,3 +1082,81 @@ justify-content: flex-start;
   text-align: center;
   color: grey;
 }
+
+.rect-area {
+  margin-top: auto;
+  padding-bottom: 60px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 110px;
+}
+
+/* Mirror-style rectangles */
+.mirror-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(
+    135deg,
+    #f4f7fb 0%,
+    #c3cbdb 35%,
+    #eef2f8 50%,
+    #a9b3c6 100%
+  );
+  box-shadow:
+    0 12px 30px rgba(23, 32, 51, 0.2),
+    inset 0 0 20px rgba(255, 255, 255, 0.7);
+  color: #172033;
+}
+
+.mirror-box h3 {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.mirror-box p {
+  font-size: 15px;
+  color: #3a4660;
+  margin-bottom: 0;
+}
+
+/* First rectangle: height more than width */
+.mirror-box.tall {
+  width: 340px;
+  height: 480px;
+}
+
+/* Second rectangle: width more than height */
+.mirror-box.wide {
+  width: 640px;
+  height: 300px;
+}
+
+@media (max-width: 768px) {
+  .rect-area {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mirror-box.tall,
+  .mirror-box.wide {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+.box-top-text {
+  margin-bottom: auto;
+  font-family: Arial, sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #172033;
+}
