@@ -40,6 +40,12 @@ export default function Seller() {
 
       <section className="seller-steps">
 
+         <div className="testimonial-box">
+
+    <h2 className="testimonials-title">Testimonials</h2>
+
+    <div className="steps-row">
+
   <div className="step-box step-1">
     <span className="quote-mark">“</span>
    <p>
@@ -80,6 +86,9 @@ export default function Seller() {
   <PersonIcon />
   <span>Michael Fernando</span>
 </div>
+  </div>
+
+  </div>
   </div>
 
 </section>

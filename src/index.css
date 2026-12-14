@@ -235,7 +235,7 @@ nav a {
     justify-content: space-between;
     gap: 50px;
 
-    background: #f5f1f1;
+    background: #fcfafa;
 
     position: relative;
 }
@@ -1224,7 +1224,7 @@ justify-content: flex-start;
   height: 360px;
   padding: 30px;
   border-radius: 20px;
-  background: #959698;
+  background: #f7f7f9;
   color: white;
   display: flex;
   flex-direction: column;
@@ -1245,7 +1245,7 @@ justify-content: flex-start;
 
 .step-box p {
   font-size: 15px;
-  color: #d5dbe8;
+  color: #888c93;
   margin-bottom: 0;
 }
 
@@ -1291,12 +1291,64 @@ justify-content: flex-start;
   margin-top: 20px;
   font-size: 16px;
   font-weight: bold;
-  color: white;
+  color: rgb(19, 19, 19);
 }
 
 .person-icon {
   color: #a9b3c6;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(130, 124, 124, 0.12);
   border-radius: 50%;
   padding: 4px;
+}
+
+/* Page background stays light; the grey box sits inside it */
+.seller-steps {
+  min-height: auto;
+  padding: 180px 8% 60px;
+  background: #f5f1f1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.testimonial-box {
+  width: 100%;
+  max-width: 1500px;
+  background: #d4d4d8;
+  border-radius: 25px;
+  padding: 50px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.testimonials-title {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 48px;
+  font-weight: 500;
+  color: #172033;
+  margin-bottom: 40px;
+}
+
+.steps-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 25px;
+}
+
+@media (max-width: 768px) {
+  .testimonial-box {
+    padding: 30px 20px;
+  }
+
+  .testimonials-title {
+    font-size: 32px;
+  }
+
+  .steps-row {
+    flex-direction: column;
+    align-items: center;
+  }
 }
