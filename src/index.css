@@ -1377,3 +1377,28 @@ justify-content: flex-start;
   font-weight: bold;
   margin: 0;
 }
+
+.nav-floating .nav-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-floating .cart-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-floating .cart-button:hover {
+  background: #e6e6e6;
+}

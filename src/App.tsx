@@ -123,9 +123,28 @@ if (location.pathname === "/buy-products") {
 
       <div className="nav-center"></div>
 
-      <button className="logout-button seller-logout" onClick={handleLogout}>
-        LOGOUT
-      </button>
+      <div className="nav-right">
+  <button className="cart-button" aria-label="Cart">
+    <svg
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="9" cy="20" r="1.5" />
+      <circle cx="18" cy="20" r="1.5" />
+      <path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6" />
+    </svg>
+  </button>
+
+  <button className="logout-button seller-logout" onClick={handleLogout}>
+    LOGOUT
+  </button>
+</div>
     </nav>
   );
 }
