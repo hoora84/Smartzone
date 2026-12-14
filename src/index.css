@@ -1275,3 +1275,11 @@ justify-content: flex-start;
   height: auto;
 }
 }
+
+.step-box .quote-mark {
+  font-family: Georgia, serif;
+  font-size: 100px;
+  line-height: 0.8;
+  color: #a9b3c6;
+  margin-bottom: auto;
+}
