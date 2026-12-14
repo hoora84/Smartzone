@@ -115,6 +115,21 @@ if (location.pathname === "/buyer-signup") {
   );
 }
 
+// Buyer products page: floating navigation
+if (location.pathname === "/buy-products") {
+  return (
+    <nav className="nav-floating">
+      <h2>SmartZone</h2>
+
+      <div className="nav-center"></div>
+
+      <button className="logout-button seller-logout" onClick={handleLogout}>
+        LOGOUT
+      </button>
+    </nav>
+  );
+}
+
 // Seller login page: floating navigation
 if (location.pathname === "/seller-login") {
   return (

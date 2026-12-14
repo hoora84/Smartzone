@@ -1367,3 +1367,13 @@ justify-content: flex-start;
 .nav-floating .seller-logout:hover {
   background: #333;
 }
+
+.buyer-products-page {
+  padding-top: 90px;
+}
+
+
+.order-total {
+  font-weight: bold;
+  margin: 0;
+}
