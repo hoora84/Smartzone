@@ -1,5 +1,19 @@
 import { useNavigate } from "react-router-dom";
 
+function PersonIcon() {
+  return (
+    <svg
+      className="person-icon"
+      viewBox="0 0 24 24"
+      width="32"
+      height="32"
+      fill="currentColor"
+    >
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 20c0-4 4-6 8-6s8 2 8 6z" />
+    </svg>
+  );
+}
 
 export default function Seller() {
   const navigate = useNavigate();
@@ -28,20 +42,44 @@ export default function Seller() {
 
   <div className="step-box step-1">
     <span className="quote-mark">“</span>
-    <h2>Create your account</h2>
-    <p>Sign up as a seller in a few seconds with your email.</p>
+   <p>
+    Amazing shopping experience! This website offers a wide range of
+    smartphones at reasonable prices. The product details are clear, and
+    finding my favourite phone was very easy. Highly recommended!
+  </p>
+
+  <div className="comment-author">
+  <PersonIcon />
+  <span>Sarah Williams</span>
+</div>
   </div>
 
   <div className="step-box step-2">
     <span className="quote-mark">“</span>
-    <h2>Post your phone</h2>
-    <p>Add the details, price and a photo of your phone.</p>
+     <p>
+    I really love this phone shopping website! It is user-friendly, easy
+    to navigate, and provides all the information I need before
+    purchasing. I had a wonderful experience shopping here.
+  </p>
+
+  <div className="comment-author">
+  <PersonIcon />
+  <span>John David</span>
+</div>
   </div>
 
   <div className="step-box step-3">
     <span className="quote-mark">“</span>
-    <h2>Reach buyers</h2>
-    <p>Buyers see your phone and you can update it any time.</p>
+     <p>
+    One of the best websites for smartphone shopping! The designs are
+    attractive, the prices are affordable, and comparing different phone
+    models is simple. I would definitely recommend this website to others.
+  </p>
+
+  <div className="comment-author">
+  <PersonIcon />
+  <span>Michael Fernando</span>
+</div>
   </div>
 
 </section>

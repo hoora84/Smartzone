@@ -1228,7 +1228,7 @@ justify-content: flex-start;
   color: white;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .step-box h3 {
@@ -1279,7 +1279,24 @@ justify-content: flex-start;
 .step-box .quote-mark {
   font-family: Georgia, serif;
   font-size: 100px;
-  line-height: 0.8;
+  line-height: 0.4;
   color: #a9b3c6;
-  margin-bottom: auto;
+  margin-bottom: 15px;
+}
+
+.comment-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+}
+
+.person-icon {
+  color: #a9b3c6;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  padding: 4px;
 }
