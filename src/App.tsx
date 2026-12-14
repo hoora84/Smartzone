@@ -24,6 +24,8 @@ import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
 
+import MyOrders from "./pages/MyOrders";
+
 
 function Navigation() {
 
@@ -124,7 +126,8 @@ if (location.pathname === "/buy-products") {
       <div className="nav-center"></div>
 
       <div className="nav-right">
-  <button className="cart-button" aria-label="Cart">
+  <button className="cart-button" aria-label="Cart" onClick={() => navigate("/my-orders")}
+>
     <svg
       viewBox="0 0 24 24"
       width="22"
@@ -145,6 +148,27 @@ if (location.pathname === "/buy-products") {
     LOGOUT
   </button>
 </div>
+    </nav>
+  );
+}
+
+// My orders page: floating navigation
+if (location.pathname === "/my-orders") {
+  return (
+    <nav className="nav-floating">
+      <h2>SmartZone</h2>
+
+      <div className="nav-center"></div>
+
+      <div className="nav-right">
+        <Link to="/buy-products" className="seller-button">
+          Back to Phones
+        </Link>
+
+        <button className="logout-button seller-logout" onClick={handleLogout}>
+          LOGOUT
+        </button>
+      </div>
     </nav>
   );
 }
@@ -379,6 +403,8 @@ function App() {
 
         {/* SELLER DASHBOARD */}
         <Route path="/seller-dashboard" element={<SellerDashboard />} />
+
+        <Route path="/my-orders" element={<MyOrders />} />
 
       </Routes>
 
