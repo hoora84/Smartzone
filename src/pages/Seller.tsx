@@ -24,6 +24,28 @@ export default function Seller() {
         </div>
       </section>
 
+      <section className="seller-steps">
+
+  <div className="step-box step-1">
+    <h3>Step 1</h3>
+    <h2>Create your account</h2>
+    <p>Sign up as a seller in a few seconds with your email.</p>
+  </div>
+
+  <div className="step-box step-2">
+    <h3>Step 2</h3>
+    <h2>Post your phone</h2>
+    <p>Add the details, price and a photo of your phone.</p>
+  </div>
+
+  <div className="step-box step-3">
+    <h3>Step 3</h3>
+    <h2>Reach buyers</h2>
+    <p>Buyers see your phone and you can update it any time.</p>
+  </div>
+
+</section>
+
 
   
 
