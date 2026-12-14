@@ -42,7 +42,7 @@ export default function Home() {
 
   <div className="mirror-box tall">
     <h2 className="box-top-text">Get Up to</h2>
-    <h3>Latest Smartphones</h3>
+    <h3 className="big-number">120+</h3>
     <p>
       Explore the newest phones from top brands
       with the latest features and designs.

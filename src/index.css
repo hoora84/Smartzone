@@ -1160,3 +1160,11 @@ justify-content: flex-start;
   line-height: 1.1;
   color: #172033;
 }
+
+.mirror-box .big-number {
+  font-family: Arial, sans-serif;
+  font-size: 90px;
+  font-weight: 400;
+  line-height: 1;
+  color: #092f82;
+}
