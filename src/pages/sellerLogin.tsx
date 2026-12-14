@@ -29,7 +29,7 @@ export default function SellerLogin() {
       return;
     }
 
-    navigate("/seller-products");
+    navigate("/seller-products", { replace: true });
   };
 
   return (

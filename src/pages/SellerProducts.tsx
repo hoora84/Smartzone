@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../supabase";
+import { useNavigate } from "react-router-dom";
 
 type Phone = {
   id: string;
@@ -33,6 +34,17 @@ export default function SellerProducts() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+
+  const navigate = useNavigate();
+
+useEffect(() => {
+  window.history.pushState(null, "", window.location.href);
+
+  const goHome = () => navigate("/", { replace: true });
+  window.addEventListener("popstate", goHome);
+
+  return () => window.removeEventListener("popstate", goHome);
+}, []);
 
   const loadPhones = async () => {
     const { data: { user } } = await supabase.auth.getUser();

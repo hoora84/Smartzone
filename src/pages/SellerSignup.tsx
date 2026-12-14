@@ -37,7 +37,7 @@ function SellerSignup() {
       return;
     }
 
-    navigate("/seller-products");
+    navigate("/seller-products", { replace: true });
   };
 
   return (

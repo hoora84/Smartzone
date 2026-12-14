@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../supabase";
+import { useNavigate } from "react-router-dom";
+
 
 type Phone = {
   id: string;
@@ -26,6 +28,17 @@ export default function BuyerProducts() {
   const [paymentMethod, setPaymentMethod] = useState("Cash on Delivery");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+
+  const navigate = useNavigate();
+
+useEffect(() => {
+  window.history.pushState(null, "", window.location.href);
+
+  const goHome = () => navigate("/", { replace: true });
+  window.addEventListener("popstate", goHome);
+
+  return () => window.removeEventListener("popstate", goHome);
+}, []);
 
   useEffect(() => {
     const loadPhones = async () => {
