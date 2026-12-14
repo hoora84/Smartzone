@@ -69,7 +69,7 @@ function Navigation() {
   };
 
 
-  // ABOUT BUTTON: go to Home and scroll to the About section
+  // ABOUT BUTTON: go to Home and scroll to the second section
   const goToAbout = () => {
     if (location.pathname !== "/") navigate("/");
 
@@ -140,57 +140,59 @@ function Navigation() {
     location.pathname === "/seller-signup";
 
 
-  // Home page (login / signup / logout buttons show here)
-  const isAboutPage = location.pathname === "/";
+  // Home page
+  const isHomePage = location.pathname === "/";
 
 
   // Any logged-in user
   const isLoggedIn = !!user;
 
+
   // Home page: floating navigation
-if (isAboutPage) {
-  return (
-    <nav className="nav-floating">
-      <h2>SmartZone</h2>
+  if (isHomePage) {
+    return (
+      <nav className="nav-floating">
+        <h2>SmartZone</h2>
 
-      <div className="nav-center">
-        <Link to="/">Home</Link>
+        <div className="nav-center">
+          <Link to="/">Home</Link>
 
-        <a
-          href="/#about"
-          onClick={(e) => {
-            e.preventDefault();
-            goToAbout();
-          }}
-        >
-          About
-        </a>
+          <a
+            href="/#about"
+            onClick={(e) => {
+              e.preventDefault();
+              goToAbout();
+            }}
+          >
+            About
+          </a>
 
-        {!isLoggedIn ? (
-          <>
-            <Link to="/buyer-login" className="login-button">
-              LOGIN
-            </Link>
+          {!isLoggedIn ? (
+            <>
+              <Link to="/buyer-login" className="login-button">
+                LOGIN
+              </Link>
 
-            <Link to="/buyer-signup" className="signup-button">
-              SIGNUP
-            </Link>
-          </>
-        ) : (
-          <button className="logout-button" onClick={handleLogout}>
-            LOGOUT
-          </button>
-        )}
-      </div>
+              <Link to="/buyer-signup" className="signup-button">
+                SIGNUP
+              </Link>
+            </>
+          ) : (
+            <button className="logout-button" onClick={handleLogout}>
+              LOGOUT
+            </button>
+          )}
+        </div>
 
-      <Link to="/seller" className="seller-button">
-        Become a Seller
-      </Link>
-    </nav>
-  );
-}
+        <Link to="/seller" className="seller-button">
+          Become a Seller
+        </Link>
+      </nav>
+    );
+  }
 
 
+  // All other pages
   return (
     <nav>
 
@@ -218,31 +220,6 @@ if (isAboutPage) {
           <Link to="/seller" className="seller-button">
             Become a Seller
           </Link>
-        )}
-
-
-        {/* BUYER LOGIN AND SIGNUP */}
-        {isAboutPage && !isLoggedIn && (
-          <>
-            <Link to="/buyer-login" className="login-button">
-              LOGIN
-            </Link>
-
-            <Link to="/buyer-signup" className="signup-button">
-              SIGNUP
-            </Link>
-          </>
-        )}
-
-
-        {/* LOGOUT */}
-        {isAboutPage && isLoggedIn && (
-          <button
-            className="logout-button"
-            onClick={handleLogout}
-          >
-            LOGOUT
-          </button>
         )}
 
 
@@ -275,7 +252,7 @@ function App() {
 
       <Routes>
 
-        {/* HOME PAGE (includes the About section) */}
+        {/* HOME PAGE */}
         <Route path="/" element={<Home />} />
 
         {/* SELLER PAGE */}

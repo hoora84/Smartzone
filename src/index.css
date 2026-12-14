@@ -1011,7 +1011,7 @@ nav a {
   bottom: 50px;
   margin: 0;
   font-family: "Montserrat", Arial, sans-serif;
-  font-size: 32px;
+  font-size: 20px;
   font-weight: 500;
   line-height: 1.4;
   text-align: left;
@@ -1090,7 +1090,7 @@ justify-content: flex-start;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: 110px;
+  gap: 25px;
 }
 
 /* Mirror-style rectangles */
@@ -1130,13 +1130,13 @@ justify-content: flex-start;
 /* First rectangle: height more than width */
 .mirror-box.tall {
   width: 340px;
-  height: 480px;
+  height: 400px;
 }
 
 /* Second rectangle: width more than height */
 .mirror-box.wide {
-  width: 640px;
-  height: 300px;
+  width: 840px;
+  height: 400px;
 }
 
 @media (max-width: 768px) {
@@ -1167,4 +1167,35 @@ justify-content: flex-start;
   font-weight: 400;
   line-height: 1;
   color: #092f82;
+}
+.mirror-box .box-sub {
+  font-size: 14px;
+  color: #8d99b0;
+  margin-bottom: 12px;
+}
+
+.wide-top {
+  font-size: 44px;
+}
+
+.light-text {
+  color: #8d99b0;
+}
+.wide-text {
+  display: table;
+  align-self: flex-start;
+  margin-bottom: auto;
+}
+
+.wide-text {
+  align-self: flex-start;
+  margin-bottom: auto;
+}
+
+.wide-text p {
+  padding-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #8d99b0;
+  white-space: nowrap;
 }
