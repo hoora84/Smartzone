@@ -1,4 +1,4 @@
-import phoneImage from "../assets/home1.jpg";
+import phoneImage from "../assets/home1.png";
 
 export default function Home() {
   return (
@@ -10,7 +10,9 @@ export default function Home() {
           <span className="spacer">Welco</span>To SmartZone
         </h1>
 
-        <img src={phoneImage} alt="Smartphone" className="home-image" />
+        <div className="home-image-wrapper">
+  <img src={phoneImage} alt="Smartphone" className="home-image" />
+</div>
 
         <p className="tagline">
           The ultimate
