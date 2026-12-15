@@ -26,6 +26,23 @@ import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
 
+const smoothScrollTo = (targetY: number, duration = 1200) => {
+  const startY = window.scrollY;
+  const distance = targetY - startY;
+  const startTime = performance.now();
+
+  const ease = (t: number) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  const step = (now: number) => {
+    const progress = Math.min((now - startTime) / duration, 1);
+    window.scrollTo(0, startY + distance * ease(progress));
+
+    if (progress < 1) requestAnimationFrame(step);
+  };
+
+  requestAnimationFrame(step);
+};
 
 function Navigation() {
 
@@ -75,12 +92,17 @@ function Navigation() {
 
   // ABOUT BUTTON: scroll to the second section on the home page
   const goToAbout = () => {
-    if (location.pathname !== "/") navigate("/");
+  if (location.pathname !== "/") navigate("/");
 
-    setTimeout(() => {
-      document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
-  };
+  setTimeout(() => {
+    const section = document.getElementById("about");
+
+    if (section) {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      smoothScrollTo(top, 1200);
+    }
+  }, 100);
+};
 
 
   // Any logged-in user
