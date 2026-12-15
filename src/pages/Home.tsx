@@ -1,4 +1,45 @@
 import phoneImage from "../assets/home1.png";
+import { useEffect, useRef, useState } from "react";
+import secondImage from "../assets/1000_F_549405094_kZTowHMVo5ba1esZzJ6uuQ0vzvrFMD97.png"
+
+function CountUp({ end, duration = 2000 }: { end: number; duration?: number }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+
+        const start = performance.now();
+
+        const step = (now: number) => {
+          const progress = Math.min((now - start) / duration, 1);
+          setCount(Math.floor(progress * end));
+
+          if (progress < 1) requestAnimationFrame(step);
+        };
+
+        requestAnimationFrame(step);
+      },
+      { threshold: 0.5 }
+    );
+
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, [end, duration]);
+
+  return (
+    <h3 ref={ref} className="big-number">
+      {count}+
+    </h3>
+  );
+}
 
 export default function Home() {
   return (
@@ -48,7 +89,7 @@ export default function Home() {
 
           <div className="mirror-box tall">
             <h2 className="box-top-text">Get Up to</h2>
-            <h3 className="big-number">120+</h3>
+            <CountUp end={120} />
             <p className="box-sub">online shops</p>
             <p>
               Explore the newest phones from top brands
@@ -76,6 +117,10 @@ export default function Home() {
                 And import earlier orders too.
               </p>
             </div>
+
+            <div className="home-image-wrapper box-image">
+  <img src={secondImage} alt="Shopping" className="home-image" />
+</div>
           </div>
 
         </div>

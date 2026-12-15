@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function PersonIcon() {
@@ -17,6 +18,28 @@ function PersonIcon() {
 
 export default function Seller() {
   const navigate = useNavigate();
+
+  const rowRef = useRef<HTMLDivElement>(null);
+const [visible, setVisible] = useState(false);
+
+useEffect(() => {
+  const el = rowRef.current;
+  if (!el) return;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    },
+    { threshold: 0.2 }
+  );
+
+  observer.observe(el);
+
+  return () => observer.disconnect();
+}, []);
 
   return (
     <div className="seller-page">
@@ -44,7 +67,7 @@ export default function Seller() {
 
     <h2 className="testimonials-title">Testimonials</h2>
 
-    <div className="steps-row">
+    <div className={`steps-row ${visible ? "show" : ""}`} ref={rowRef}>
 
   <div className="step-box step-1">
     <span className="quote-mark">“</span>
