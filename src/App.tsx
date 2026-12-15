@@ -86,6 +86,9 @@ function Navigation() {
   // Any logged-in user
   const isLoggedIn = !!user;
 
+  const isSeller = user?.user_metadata?.account_type === "seller";
+  const isBuyer = user?.user_metadata?.account_type === "buyer";
+
   // User's name and first letter for the letter icon
   const userName =
     user?.user_metadata?.full_name || user?.user_metadata?.name || "";
@@ -154,9 +157,21 @@ function Navigation() {
             </div>
           )}
 
-          <Link to="/seller" className="seller-button">
-            Become a Seller
-          </Link>
+          {isBuyer && (
+  <Link to="/buy-products" className="seller-button">
+    Dashboard
+  </Link>
+)}
+
+          {isSeller ? (
+  <Link to="/seller-products" className="seller-button">
+    Dashboard
+  </Link>
+) : (
+  <Link to="/seller" className="seller-button">
+    Become a Seller
+  </Link>
+)}
         </div>
       </nav>
     );
