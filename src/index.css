@@ -1611,3 +1611,180 @@ justify-content: flex-start;
 .steps-row.show .step-1 { transition-delay: 0s; }
 .steps-row.show .step-2 { transition-delay: 0.25s; }
 .steps-row.show .step-3 { transition-delay: 0.5s; }
+
+/* ===================== RESPONSIVE ===================== */
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ---------- Laptops and below: stack the big boxes ---------- */
+@media (max-width: 1280px) {
+  .rect-area {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mirror-box.tall,
+  .mirror-box.wide {
+    width: 100%;
+    height: auto;
+    min-height: 400px;
+  }
+
+  .mirror-box.tall { max-width: 420px; }
+  .mirror-box.wide { max-width: 840px; }
+
+  .steps-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-box {
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .step-1,
+  .step-2,
+  .step-3 {
+    height: auto;
+  }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .welcome-text { font-size: 70px; }
+  .benefits-text { font-size: 46px; }
+  .testimonials-title { font-size: 38px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+
+  /* Navigation */
+  .nav-floating {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+    padding: 15px 4%;
+  }
+
+  .nav-floating h2 { font-size: 22px; }
+
+  .nav-floating .nav-center:empty { display: none; }
+
+  .nav-floating .nav-center,
+  .nav-floating .nav-right {
+    flex-wrap: wrap;
+    justify-content: center;
+    justify-self: center;
+    gap: 10px;
+  }
+
+  .nav-floating .seller-button { justify-self: center; }
+
+  .nav-floating .nav-center a,
+  .nav-floating .nav-center button,
+  .nav-floating .seller-button,
+  .nav-floating .seller-logout {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  /* Home: first section */
+  .home-first {
+    padding: 190px 6% 40px;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .welcome-text { font-size: 48px; }
+
+  .tagline,
+  .bye-text {
+    position: static;
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .home-image-wrapper { max-width: 90%; }
+
+  /* Home: second section */
+  .second-section { padding: 40px 5% 0; }
+  .benefits-text { font-size: 34px; }
+  .benefits-subtext { font-size: 14px; }
+
+  .box-top-text { font-size: 36px; }
+  .wide-top { font-size: 32px; }
+  .mirror-box .big-number { font-size: 70px; }
+
+  .mirror-box.wide {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .wide-text p { white-space: normal; }
+  .box-image { max-width: 100%; }
+  .box-image .home-image { max-height: 220px; }
+
+  /* Seller page */
+  .seller-content {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  .seller-content h1 { font-size: 28px; }
+  .seller-content p { font-size: 16px; }
+
+  .seller-steps { padding: 160px 4% 40px; }
+  .testimonial-box { padding: 30px 15px; }
+  .testimonials-title { font-size: 30px; }
+  .step-box { padding: 22px; }
+
+  /* Product and order pages */
+  .buyer-products-page,
+  .seller-products-page { padding-top: 150px; }
+
+  .products-section { padding: 30px 5%; }
+  .orders-section { padding: 30px 5% 0; }
+
+  .products-header {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  /* Login and signup pages */
+  .auth-page { padding: 110px 15px 30px; }
+  .auth-box { padding: 25px; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 480px) {
+  .welcome-text {
+    font-size: 36px;
+    letter-spacing: 1px;
+  }
+
+  .benefits-text { font-size: 28px; }
+  .box-top-text { font-size: 30px; }
+  .mirror-box { padding: 22px; }
+  .mirror-box .big-number { font-size: 56px; }
+
+  .post-phone-button {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .order-message { padding: 15px; }
+}
