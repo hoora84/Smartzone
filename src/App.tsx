@@ -34,6 +34,7 @@ function Navigation() {
   const navigate = useNavigate();
 
   const [user, setUser] = useState<User | null>(null);
+  const [showEmail, setShowEmail] = useState(false);
 
   // Check the logged-in user
   useEffect(() => {
@@ -66,6 +67,8 @@ function Navigation() {
     }
 
     setUser(null);
+
+    setShowEmail(false);
 
     // Redirect to Home page after logout
     navigate("/", { replace: true });
@@ -276,6 +279,9 @@ if (location.pathname === "/seller-orders") {
 
   // Any logged-in user
   const isLoggedIn = !!user;
+  const initial = (
+  user?.user_metadata?.full_name || user?.email || "?"
+).charAt(0).toUpperCase();
 
 
   // Home page: floating navigation
@@ -314,9 +320,25 @@ if (location.pathname === "/seller-orders") {
           )}
         </div>
 
-        <Link to="/seller" className="seller-button">
-          Become a Seller
-        </Link>
+        <div className="nav-right">
+  {isLoggedIn && (
+    <div className="email-wrapper">
+      <button
+  className="letter-button"
+  aria-label="Account"
+  onClick={() => setShowEmail(!showEmail)}
+>
+  {initial}
+</button>
+
+      {showEmail && <div className="email-dropdown">{user?.email}</div>}
+    </div>
+  )}
+
+  <Link to="/seller" className="seller-button">
+    Become a Seller
+  </Link>
+</div>
       </nav>
     );
   }
