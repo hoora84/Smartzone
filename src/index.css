@@ -1881,3 +1881,227 @@ img {
     padding-top: 110px;
   }
 }
+
+/* Login and signup pages: SmartZone on the left, Go to Home on the right at every width */
+.nav-floating.nav-simple {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 768px) {
+  .nav-floating.nav-simple {
+    padding: 15px 4%;
+  }
+
+  .nav-floating.nav-simple h2 {
+    font-size: 22px;
+  }
+
+  .nav-floating.nav-simple .seller-button {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+}
+
+/* SELLER PRODUCTS NAVIGATION */
+
+.seller-products-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.seller-products-nav h2 {
+  margin: 0;
+  text-align: left;
+}
+
+/* OPTIONS ICON */
+
+.seller-options-wrapper {
+  position: relative;
+  margin-left: auto;
+}
+
+.seller-options-button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.seller-options-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* OPTIONS DROPDOWN */
+
+.seller-options-dropdown {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 165px;
+  background: white;
+  border-radius: 10px;
+  padding: 8px 0;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.seller-options-dropdown a,
+.seller-options-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  text-align: left;
+  text-decoration: none;
+  color: #172033;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.seller-options-dropdown a:hover,
+.seller-options-dropdown button:hover {
+  background: #f0f2f5;
+}
+
+/* POST PHONE ICON */
+
+.post-phone-button {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: #ff9800;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.25s ease;
+  flex-shrink: 0;
+}
+
+.post-phone-button:hover {
+  background: #e68900;
+  transform: scale(1.08);
+}
+
+/* RESPONSIVE SELLER PRODUCTS PAGE */
+
+.seller-products-page {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.products-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 35px 25px;
+  box-sizing: border-box;
+}
+
+.products-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 240px), 1fr)
+  );
+  gap: 22px;
+  width: 100%;
+}
+
+.product-card {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.product-card img {
+  width: 100%;
+  max-width: 100%;
+  height: 200px;
+  object-fit: contain;
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+  .products-section {
+    padding: 25px 18px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 210px), 1fr)
+    );
+    gap: 16px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .seller-products-nav {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .seller-products-nav h2 {
+    font-size: 21px;
+  }
+
+  .products-section {
+    padding: 20px 12px;
+  }
+
+  .products-header {
+    gap: 12px;
+  }
+
+  .products-header h2 {
+    font-size: 19px;
+  }
+
+  .post-phone-button {
+    width: 43px;
+    height: 43px;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card img {
+    height: 190px;
+  }
+}
+
+

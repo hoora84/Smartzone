@@ -55,10 +55,7 @@ function Navigation() {
 
   // Check the logged-in user
   useEffect(() => {
-    useEffect(() => {
-  setMenuOpen(false);
-}, [location.pathname]);
-
+   
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
     });
@@ -249,7 +246,7 @@ if (location.pathname === "/") {
     location.pathname === "/seller-signup"
   ) {
     return (
-      <nav className="nav-floating">
+      <nav className="nav-floating nav-simple">
         <h2>SmartZone</h2>
 
         <div className="nav-center"></div>
