@@ -51,9 +51,13 @@ function Navigation() {
 
   const [user, setUser] = useState<User | null>(null);
   const [showEmail, setShowEmail] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Check the logged-in user
   useEffect(() => {
+    useEffect(() => {
+  setMenuOpen(false);
+}, [location.pathname]);
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
@@ -84,6 +88,7 @@ function Navigation() {
 
     setUser(null);
     setShowEmail(false);
+    setMenuOpen(false);
 
     // Redirect to Home page after logout
     navigate("/", { replace: true });
@@ -92,6 +97,7 @@ function Navigation() {
 
   // ABOUT BUTTON: scroll to the second section on the home page
   const goToAbout = () => {
+    setMenuOpen(false);
   if (location.pathname !== "/") navigate("/");
 
   setTimeout(() => {
@@ -125,10 +131,21 @@ function Navigation() {
 
 
   // HOME PAGE
-  if (location.pathname === "/") {
-    return (
-      <nav className="nav-floating">
-        <h2>SmartZone</h2>
+  // HOME PAGE
+if (location.pathname === "/") {
+  return (
+    <nav className={`nav-floating nav-home${menuOpen ? " menu-open" : ""}`}>
+      <h2>SmartZone</h2>
+
+      <button
+        className="menu-toggle"
+        aria-label="Menu"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        {menuOpen ? "✕" : "☰"}
+      </button>
+
+      <div className="nav-menu">
 
         <div className="nav-center">
           <a
@@ -180,26 +197,26 @@ function Navigation() {
           )}
 
           {isBuyer && (
-  <Link to="/buy-products" className="seller-button">
-    Dashboard
-  </Link>
-)}
+            <Link to="/buy-products" className="seller-button">
+              Dashboard
+            </Link>
+          )}
 
           {isSeller ? (
-  <Link to="/seller-products" className="seller-button">
-    Dashboard
-  </Link>
-) : (
-  <Link to="/seller" className="seller-button">
-    Become a Seller
-  </Link>
-)}
+            <Link to="/seller-products" className="seller-button">
+              Dashboard
+            </Link>
+          ) : (
+            <Link to="/seller" className="seller-button">
+              Become a Seller
+            </Link>
+          )}
         </div>
-      </nav>
-    );
-  }
 
-
+      </div>
+    </nav>
+  );
+}
   // BECOME A SELLER PAGE
   if (location.pathname === "/seller") {
     return (

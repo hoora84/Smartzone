@@ -1788,3 +1788,96 @@ img {
 
   .order-message { padding: 15px; }
 }
+
+/* Menu button: hidden on wide screens */
+.menu-toggle {
+  display: none;
+}
+
+/* On wide screens the wrapper doesn't affect the layout */
+.nav-home .nav-menu {
+  display: contents;
+}
+
+/* ---------- Collapse the home nav into a menu ---------- */
+@media (max-width: 1100px) {
+
+  .nav-floating.nav-home {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+  }
+
+  .nav-home .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: black;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .nav-home .nav-menu {
+    display: none;
+    width: 100%;
+    margin-top: 12px;
+    padding: 18px;
+    background: #eef1f7;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-home.menu-open .nav-menu {
+    display: flex;
+  }
+
+  .nav-home .nav-menu .nav-center,
+  .nav-home .nav-menu .nav-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: auto;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .nav-home .nav-menu .nav-center a,
+  .nav-home .nav-menu .nav-center button,
+  .nav-home .nav-menu .nav-right .seller-button {
+    width: 100%;
+    max-width: 260px;
+    text-align: center;
+  }
+
+  /* email box flows inside the menu instead of floating */
+  .nav-home .email-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-home .email-dropdown {
+    position: static;
+    margin-top: 10px;
+    box-shadow: none;
+    background: white;
+    text-align: center;
+  }
+}
+
+/* The nav is a single row now, so the first section needs less top space */
+@media (max-width: 768px) {
+  .home-first {
+    padding-top: 110px;
+  }
+}
