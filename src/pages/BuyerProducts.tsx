@@ -49,7 +49,7 @@ useEffect(() => {
 
       setPhones(data ?? []);
 
-      const { data: { user } } = await supabase.auth.getUser();
+      
 
       setLoading(false);
     };
