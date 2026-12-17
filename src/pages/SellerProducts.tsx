@@ -232,16 +232,29 @@ useEffect(() => {
           <h2>My Posted Phones</h2>
 
           <button
-            className="post-phone-button"
-            onClick={() => {
-              resetForm();
-              setMessage("");
-              setError("");
-              setShowForm(true);
-            }}
-          >
-            + Post a Phone
-          </button>
+  className="post-phone-button"
+  aria-label="Post a phone"
+  title="Post a phone"
+  onClick={() => {
+    resetForm();
+    setMessage("");
+    setError("");
+    setShowForm(true);
+  }}
+>
+  <svg
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="3"
+    strokeLinecap="round"
+  >
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+  <span className="post-label">Post a Phone</span>
+</button>
         </div>
 
         {message && <p className="success-message">{message}</p>}

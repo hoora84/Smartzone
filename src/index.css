@@ -1982,7 +1982,7 @@ img {
   background: #f0f2f5;
 }
 
-/* POST PHONE ICON */
+/* POST PHONE ICON
 
 .post-phone-button {
   width: 48px;
@@ -2002,9 +2002,9 @@ img {
 .post-phone-button:hover {
   background: #e68900;
   transform: scale(1.08);
-}
+} */
 
-/* RESPONSIVE SELLER PRODUCTS PAGE */
+/* RESPONSIVE SELLER PRODUCTS PAGE
 
 .seller-products-page {
   width: 100%;
@@ -2048,7 +2048,7 @@ img {
   max-width: 100%;
   height: 200px;
   object-fit: contain;
-}
+} */
 
 /* TABLETS */
 
@@ -2103,6 +2103,36 @@ img {
     height: 190px;
   }
 }
+
+/* Post a Phone: rectangle on wide screens, round plus on small screens */
+.post-phone-button {
+  width: auto;
+  height: auto;
+  padding: 14px 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .post-phone-button {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+  }
+
+  .post-label {
+    display: none;
+  }
+}
+
+  
+
 
 
 
