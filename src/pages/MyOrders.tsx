@@ -25,6 +25,14 @@ export default function MyOrders() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const [openIds, setOpenIds] = useState<string[]>([]);
+
+const toggleDetails = (id: string) => {
+  setOpenIds((prev) =>
+    prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+  );
+};
+
   useEffect(() => {
     const loadOrders = async () => {
       const { data: { user } } = await supabase.auth.getUser();
@@ -84,19 +92,25 @@ export default function MyOrders() {
 
                 <p>{o.phones.condition}</p>
 
-                <div className="order-details">
-                  <p><strong>Quantity:</strong> {o.quantity}</p>
-                  <p><strong>Price each:</strong> Rs. {o.phones.price}</p>
-                  <p><strong>Total:</strong> Rs. {o.quantity * o.phones.price}</p>
-                  <p><strong>Payment:</strong> {o.payment_method}</p>
-                  <p><strong>Name:</strong> {o.full_name}</p>
-                  <p><strong>Contact:</strong> {o.contact_number}</p>
-                  <p><strong>Address:</strong> {o.address}</p>
-                  <p>
-                    <strong>Ordered on:</strong>{" "}
-                    {new Date(o.created_at).toLocaleDateString()}
-                  </p>
-                </div>
+<button onClick={() => toggleDetails(o.id)}>
+  {openIds.includes(o.id) ? "Hide Details" : "More Details"}
+</button>
+
+{openIds.includes(o.id) && (
+  <div className="order-details">
+    <p><strong>Quantity:</strong> {o.quantity}</p>
+    <p><strong>Price each:</strong> Rs. {o.phones.price}</p>
+    <p><strong>Total:</strong> Rs. {o.quantity * o.phones.price}</p>
+    <p><strong>Payment:</strong> {o.payment_method}</p>
+    <p><strong>Name:</strong> {o.full_name}</p>
+    <p><strong>Contact:</strong> {o.contact_number}</p>
+    <p><strong>Address:</strong> {o.address}</p>
+    <p>
+      <strong>Ordered on:</strong>{" "}
+      {new Date(o.created_at).toLocaleDateString()}
+    </p>
+  </div>
+)}
               </div>
             ) : null
           )}
