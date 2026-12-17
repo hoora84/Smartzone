@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { supabase } from "../supabase";
+import { signUpWithRole } from "../auth";
 
 function SellerSignup() {
   const navigate = useNavigate();
@@ -16,21 +16,12 @@ function SellerSignup() {
     setError("");
     setLoading(true);
 
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          full_name: fullName,
-          account_type: "seller",
-        },
-      },
-    });
+    const message = await signUpWithRole("seller", fullName, email, password);
 
     setLoading(false);
 
-    if (error) {
-      setError(error.message);
+    if (message) {
+      setError(message);
       return;
     }
 

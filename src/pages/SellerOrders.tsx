@@ -15,20 +15,27 @@ type Order = {
 export default function SellerOrders() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
-
   const [openIds, setOpenIds] = useState<string[]>([]);
 
-const toggleDetails = (id: string) => {
-  setOpenIds((prev) =>
-    prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-  );
-};
+  const toggleDetails = (id: string) => {
+    setOpenIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
 
   useEffect(() => {
     const loadOrders = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+
+      if (!user) {
+        setLoading(false);
+        return;
+      }
+
       const { data } = await supabase
         .from("orders")
-        .select("*, phones(brand, model, price)")
+        .select("*, phones!inner(brand, model, price)")
+        .eq("phones.seller_id", user.id)
         .order("created_at", { ascending: false });
 
       setOrders((data as Order[]) ?? []);
@@ -64,22 +71,22 @@ const toggleDetails = (id: string) => {
 
               <h3>{o.phones?.brand} {o.phones?.model}</h3>
 
-<button
-  className="more-details-button"
-  onClick={() => toggleDetails(o.id)}
->
-  {openIds.includes(o.id) ? "Hide Details" : "More Details"}
-</button>
+              <button
+                className="more-details-button"
+                onClick={() => toggleDetails(o.id)}
+              >
+                {openIds.includes(o.id) ? "Hide Details" : "More Details"}
+              </button>
 
-{openIds.includes(o.id) && (
-  <div className="order-info">
-    <p><strong>Quantity:</strong> {o.quantity}</p>
-    <p><strong>Total:</strong> Rs. {o.quantity * (o.phones?.price ?? 0)}</p>
-    <p><strong>Contact:</strong> {o.contact_number}</p>
-    <p><strong>Payment:</strong> {o.payment_method}</p>
-    <p><strong>Address:</strong> {o.address}</p>
-  </div>
-)}
+              {openIds.includes(o.id) && (
+                <div className="order-info">
+                  <p><strong>Quantity:</strong> {o.quantity}</p>
+                  <p><strong>Total:</strong> Rs. {o.quantity * (o.phones?.price ?? 0)}</p>
+                  <p><strong>Contact:</strong> {o.contact_number}</p>
+                  <p><strong>Payment:</strong> {o.payment_method}</p>
+                  <p><strong>Address:</strong> {o.address}</p>
+                </div>
+              )}
             </div>
           ))}
         </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { supabase } from "../supabase";
+import { loginWithRole } from "../auth";
 
 export default function SellerLogin() {
   const navigate = useNavigate();
@@ -13,19 +13,10 @@ export default function SellerLogin() {
     e.preventDefault();
     setError("");
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    const message = await loginWithRole("seller", email, password);
 
-    if (error) {
-      setError(error.message);
-      return;
-    }
-
-    if (data.user?.user_metadata?.account_type !== "seller") {
-      await supabase.auth.signOut();
-      setError("This is not a seller account. Please sign up as a seller.");
+    if (message) {
+      setError(message);
       return;
     }
 
