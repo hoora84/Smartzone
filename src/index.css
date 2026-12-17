@@ -2131,6 +2131,40 @@ img {
   }
 }
 
+/* Products pages: SmartZone on the left, buttons on the right, even on small screens */
+@media (max-width: 768px) {
+  .nav-floating:not(.nav-home) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    padding: 15px 4%;
+  }
+
+  .nav-floating:not(.nav-home) .nav-center:empty {
+    display: none;
+  }
+
+  .nav-floating:not(.nav-home) .nav-right {
+    justify-self: auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .nav-floating:not(.nav-home) .seller-button,
+  .nav-floating:not(.nav-home) .seller-logout {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  /* the nav is one row now, so the pages need less top space */
+  .buyer-products-page,
+  .seller-products-page {
+    padding-top: 100px;
+  }
+}
+
   
 
 
