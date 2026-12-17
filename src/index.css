@@ -2176,6 +2176,24 @@ img {
   }
 }
 
+.more-details-button {
+  background: #ff9800;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.more-details-button:hover {
+  background: #e68900;
+}
+
+.order-message .order-info {
+  margin-top: 14px;
+}
+
   
 
 

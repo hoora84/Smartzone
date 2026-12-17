@@ -16,6 +16,14 @@ export default function SellerOrders() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const [openIds, setOpenIds] = useState<string[]>([]);
+
+const toggleDetails = (id: string) => {
+  setOpenIds((prev) =>
+    prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+  );
+};
+
   useEffect(() => {
     const loadOrders = async () => {
       const { data } = await supabase
@@ -54,17 +62,24 @@ export default function SellerOrders() {
                 </span>
               </div>
 
-              <h3>
-                {o.full_name} wants to buy {o.phones?.brand} {o.phones?.model}
-              </h3>
+              <h3>{o.phones?.brand} {o.phones?.model}</h3>
 
-              <div className="order-info">
-                <p><strong>Quantity:</strong> {o.quantity}</p>
-                <p><strong>Total:</strong> Rs. {o.quantity * (o.phones?.price ?? 0)}</p>
-                <p><strong>Contact:</strong> {o.contact_number}</p>
-                <p><strong>Payment:</strong> {o.payment_method}</p>
-                <p><strong>Address:</strong> {o.address}</p>
-              </div>
+<button
+  className="more-details-button"
+  onClick={() => toggleDetails(o.id)}
+>
+  {openIds.includes(o.id) ? "Hide Details" : "More Details"}
+</button>
+
+{openIds.includes(o.id) && (
+  <div className="order-info">
+    <p><strong>Quantity:</strong> {o.quantity}</p>
+    <p><strong>Total:</strong> Rs. {o.quantity * (o.phones?.price ?? 0)}</p>
+    <p><strong>Contact:</strong> {o.contact_number}</p>
+    <p><strong>Payment:</strong> {o.payment_method}</p>
+    <p><strong>Address:</strong> {o.address}</p>
+  </div>
+)}
             </div>
           ))}
         </div>
