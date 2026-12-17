@@ -2165,6 +2165,17 @@ img {
   }
 }
 
+/* Home title: centered on small screens */
+@media (max-width: 768px) {
+  .welcome-text {
+    text-align: center;
+  }
+
+  .welcome-text .spacer {
+    display: none;
+  }
+}
+
   
 
 
