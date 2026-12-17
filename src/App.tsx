@@ -322,7 +322,8 @@ if (location.pathname === "/seller") {
 
         <div className="nav-right">
           <Link to="/buy-products" className="seller-button">
-            Back to Phones
+            Back 
+            
           </Link>
 
           <button className="logout-button seller-logout" onClick={handleLogout}>
@@ -366,7 +367,7 @@ if (location.pathname === "/seller") {
 
         <div className="nav-right">
           <Link to="/seller-products" className="seller-button">
-            Back to Phones
+            Back 
           </Link>
 
           <button className="logout-button seller-logout" onClick={handleLogout}>
