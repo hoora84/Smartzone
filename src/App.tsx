@@ -215,10 +215,20 @@ if (location.pathname === "/") {
   );
 }
   // BECOME A SELLER PAGE
-  if (location.pathname === "/seller") {
-    return (
-      <nav className="nav-floating">
-        <h2>SmartZone</h2>
+if (location.pathname === "/seller") {
+  return (
+    <nav className={`nav-floating nav-home${menuOpen ? " menu-open" : ""}`}>
+      <h2>SmartZone</h2>
+
+      <button
+        className="menu-toggle"
+        aria-label="Menu"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        {menuOpen ? "✕" : "☰"}
+      </button>
+
+      <div className="nav-menu">
 
         <div className="nav-center">
           <Link to="/seller-login" className="login-button">
@@ -230,12 +240,16 @@ if (location.pathname === "/") {
           </Link>
         </div>
 
-        <Link to="/" className="seller-button">
-          Go to Home
-        </Link>
-      </nav>
-    );
-  }
+        <div className="nav-right">
+          <Link to="/" className="seller-button">
+            Go to Home
+          </Link>
+        </div>
+
+      </div>
+    </nav>
+  );
+}
 
 
   // LOGIN AND SIGNUP PAGES (buyer and seller): only "Go to Home"
