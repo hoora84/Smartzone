@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "../supabase";
@@ -11,24 +10,22 @@ function SellerSignup() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
- 
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
-
     setError("");
     setLoading(true);
 
     const { error } = await supabase.auth.signUp({
-  email,
-  password,
-  options: {
-    data: {
-      full_name: fullName,
-      account_type: "seller",
-    },
-  },
-});
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName,
+          account_type: "seller",
+        },
+      },
+    });
 
     setLoading(false);
 
@@ -72,8 +69,7 @@ function SellerSignup() {
             required
           />
 
-          {error && (<p className="error-message">{error}</p>)}
-          
+          {error && <p className="error-message">{error}</p>}
 
           <button type="submit" disabled={loading}>
             {loading ? "Registering..." : "Register as a Seller"}
